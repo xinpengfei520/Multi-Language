@@ -7,3 +7,8 @@
 /build
 /captures
 .externalNativeBuild
+
+# Signing material — never commit or push
+*.jks
+*.keystore
+keystore.properties
