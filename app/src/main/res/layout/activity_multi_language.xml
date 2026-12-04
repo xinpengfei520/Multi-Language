@@ -88,6 +88,36 @@
             android:padding="10dp"
             android:text="English"
             android:textSize="16sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="4dp" />
+
+        <RadioButton
+            android:id="@+id/rbJapanese"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/white_shape_4dp_normal"
+            android:button="@null"
+            android:drawableRight="@drawable/rg_checked_selector"
+            android:padding="10dp"
+            android:text="日本語"
+            android:textSize="16sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="4dp" />
+
+        <RadioButton
+            android:id="@+id/rbKorean"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/white_shape_4dp_normal"
+            android:button="@null"
+            android:drawableRight="@drawable/rg_checked_selector"
+            android:padding="10dp"
+            android:text="한국어"
+            android:textSize="16sp" />
     </RadioGroup>
 
 </LinearLayout>

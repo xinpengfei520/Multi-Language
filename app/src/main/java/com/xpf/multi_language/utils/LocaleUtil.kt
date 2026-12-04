@@ -24,6 +24,8 @@ object LocaleUtil {
             0 -> Locale.SIMPLIFIED_CHINESE
             1 -> Locale.ENGLISH
             2 -> Locale.TRADITIONAL_CHINESE
+            3 -> Locale.JAPANESE
+            4 -> Locale.KOREAN
             else -> Locale.SIMPLIFIED_CHINESE
         }
     }
@@ -34,11 +36,13 @@ object LocaleUtil {
     fun changeAppLanguage(context: Context) {
         val appContext = context.applicationContext
         val currentLanguage = SpUtil.getInstance().getInt(KEY_CURRENT_LANGUAGE, -1)
-        // 0 简体中文 1 繁体中文 2 English
+        // 0 简体中文 1 繁体中文 2 English 3 日本語 4 한국어
         val myLocale: Locale? = when (currentLanguage) {
             0 -> Locale.SIMPLIFIED_CHINESE
             1 -> Locale.TRADITIONAL_CHINESE
             2 -> Locale.ENGLISH
+            3 -> Locale.JAPANESE
+            4 -> Locale.KOREAN
             else -> appContext.resources.configuration.locale
         }
         // 本地语言设置
@@ -59,6 +63,8 @@ object LocaleUtil {
             0 -> Locale.SIMPLIFIED_CHINESE
             1 -> Locale.TRADITIONAL_CHINESE
             2 -> Locale.ENGLISH
+            3 -> Locale.JAPANESE
+            4 -> Locale.KOREAN
             else -> Locale.SIMPLIFIED_CHINESE
         }
         // 本地语言设置
@@ -95,6 +101,26 @@ object LocaleUtil {
     }
 
     /**
+     * 为 Activity 创建应用了当前语言的 Context，供 attachBaseContext 使用。
+     * 仅修改 Application 的 Resources 在 Android 12+ 上不会影响 Activity 布局。
+     */
+    fun wrapContext(context: Context): Context {
+        val appContext = context.applicationContext
+        val currentLanguage = SpUtil.getInstance().getInt(KEY_CURRENT_LANGUAGE, -1)
+        val locale: Locale = when (currentLanguage) {
+            0 -> Locale.SIMPLIFIED_CHINESE
+            1 -> Locale.TRADITIONAL_CHINESE
+            2 -> Locale.ENGLISH
+            3 -> Locale.JAPANESE
+            4 -> Locale.KOREAN
+            else -> appContext.resources.configuration.locale ?: Locale.getDefault()
+        }
+        val configuration = Configuration(context.resources.configuration)
+        configuration.setLocale(locale)
+        return context.createConfigurationContext(configuration)
+    }
+
+    /**
      * 更新 Locale
      *
      * @param context Context
@@ -128,11 +154,13 @@ object LocaleUtil {
     fun setLanguage(context: Context, newConfig: Configuration) {
         val appContext = context.applicationContext
         val currentLanguage = SpUtil.getInstance().getInt(KEY_CURRENT_LANGUAGE, -1)
-        // 0 简体中文 1 繁体中文 2 English
+        // 0 简体中文 1 繁体中文 2 English 3 日本語 4 한국어
         val locale: Locale? = when (currentLanguage) {
             0 -> Locale.SIMPLIFIED_CHINESE
             1 -> Locale.TRADITIONAL_CHINESE
             2 -> Locale.ENGLISH
+            3 -> Locale.JAPANESE
+            4 -> Locale.KOREAN
             else -> appContext.resources.configuration.locale
         }
         // 系统语言改变了应用保持之前设置的语言

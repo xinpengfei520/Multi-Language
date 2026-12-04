@@ -1,6 +1,7 @@
 package com.xpf.multi_language.activity
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -16,6 +17,10 @@ class MultiLanguage : Activity(), View.OnClickListener {
 
     private lateinit var rgLanguages: RadioGroup
     private var currentLanguage = -1
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleUtil.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,6 +39,8 @@ class MultiLanguage : Activity(), View.OnClickListener {
             0 -> rgLanguages.check(R.id.rbSimpleChinese)
             1 -> rgLanguages.check(R.id.rbComplexChinese)
             2 -> rgLanguages.check(R.id.rbEnglish)
+            3 -> rgLanguages.check(R.id.rbJapanese)
+            4 -> rgLanguages.check(R.id.rbKorean)
         }
     }
 
@@ -43,6 +50,8 @@ class MultiLanguage : Activity(), View.OnClickListener {
                 R.id.rbSimpleChinese -> currentLanguage = 0
                 R.id.rbComplexChinese -> currentLanguage = 1
                 R.id.rbEnglish -> currentLanguage = 2
+                R.id.rbJapanese -> currentLanguage = 3
+                R.id.rbKorean -> currentLanguage = 4
             }
         }
     }

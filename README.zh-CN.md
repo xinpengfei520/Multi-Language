@@ -1,6 +1,6 @@
 # Multi-Language
 
-**一个极简的 Android 示例：在应用内运行时切换语言 —— 简体中文、繁体中文、英文 —— 并在重启后记住用户的选择。**
+**一个极简的 Android 示例：在应用内运行时切换语言 —— 简体中文、繁体中文、英文、日文、韩文 —— 并在重启后记住用户的选择。**
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -58,11 +58,11 @@ Android 自带基于资源限定符的翻译机制，但很多应用只测试系
 
 ## 功能特性
 
-- ✅ **运行时切换语言** —— 在应用内选择器中选择简体中文、繁体中文或英文，无需进入系统设置。
+- ✅ **运行时切换语言** —— 在应用内选择器中选择简体中文、繁体中文、英文、日文或韩文，无需进入系统设置。
 - ✅ **持久化选择** —— 所选语言索引保存在 `SharedPreferences`，每次启动时在 `Application.onCreate()` 中重新应用。
 - ✅ **系统变化后仍生效** —— `onConfigurationChanged()` 会重新应用已保存的语言，系统语言变化不会悄悄重置应用。
 - ✅ **干净重启** —— `LocaleUtil.restartApp()` 以 `CLEAR_TASK | NEW_TASK` 重新启动入口 Activity，让所有可见文案立即刷新。
-- ✅ **完整资源集** —— `values`、`values-en`、`values-zh-rTW` 定义了相同的字符串键，资源链接不会失败。
+- ✅ **完整资源集** —— `values`、`values-en`、`values-zh-rTW`、`values-ja`、`values-ko` 定义了相同的字符串键，资源链接不会失败。
 - ✅ **兼容 API 19+** —— Android 7.0 及以上通过 `Configuration#getLocales()` 读取当前语言，低版本使用旧的 `locale` 字段。
 - ✅ **目录对照表** —— 完整的 Android 语言/地区资源目录限定符列表（见[语言资源目录](#语言资源目录)）。
 
@@ -78,7 +78,7 @@ graph TB
 
     B -->|"保存：语言索引"| C["LocaleUtil"]
     C -->|"保存索引"| D["SpUtil<br/>SharedPreferences: app_sp"]
-    C -->|"updateConfiguration()"| E["Android 资源<br/>values · values-en · values-zh-rTW"]
+    C -->|"updateConfiguration()"| E["Android 资源<br/>values · values-en · values-zh-rTW · values-ja · values-ko"]
     E -->|"重新加载字符串"| A
 
     F["MyApplication.onCreate()"] -->|"恢复已保存语言"| C
@@ -88,16 +88,16 @@ graph TB
 
 整个流程分四步：
 
-1. **选择** —— `MultiLanguage` 把选中的单选按钮映射为索引：`0` 为简体中文，`1` 为繁体中文，`2` 为英文。
+1. **选择** —— `MultiLanguage` 把选中的单选按钮映射为索引：`0` 为简体中文，`1` 为繁体中文，`2` 为英文，`3` 为日文，`4` 为韩文。
 2. **保存并应用** —— `LocaleUtil.changeAppLanguage(context, index)` 把 `currentLanguage` 写入 `SharedPreferences`，并用对应的 `Locale` 调用 `Resources.updateConfiguration()`。
-3. **恢复** —— 下次启动时，`MyApplication.onCreate()` 调用 `LocaleUtil.changeAppLanguage(context)`，在任何 Activity 加载布局之前读取并应用已保存的索引。
+3. **恢复** —— 下次启动时，`MyApplication.onCreate()` 调用 `LocaleUtil.changeAppLanguage(context)`，在任何 Activity 加载布局之前读取并应用已保存的索引。每个 Activity 还会在 `attachBaseContext` 中调用 `LocaleUtil.wrapContext`，使布局资源在 Android 12+ 上也使用所选语言。
 4. **重启** —— 保存后 `restartApp()` 以全新任务栈启动 `MainActivity`，让已经加载的界面读取新文案。
 
 如果用户从未选择过语言，保存值为 `-1`，应用会跟随系统语言，而不是强制指定某种语言。
 
 ## 语言资源目录
 
-Android 根据设备语言和地区选择 `values-*` 目录。下表中的后缀是标准限定符；**本示例只提供 `values`、`values-en`、`values-zh-rTW`**，其余条目是添加更多语言时的参考列表。
+Android 根据设备语言和地区选择 `values-*` 目录。下表中的后缀是标准限定符；**本示例只提供 `values`、`values-en`、`values-zh-rTW`、`values-ja`、`values-ko`**，其余条目是添加更多语言时的参考列表。
 
 | 语言 / 地区 | 资源目录 |
 | --- | --- |
@@ -210,7 +210,7 @@ MainActivity  →  按钮「多语言」  →  MultiLanguage 选择页  →  保
 在自己的代码中应用语言，调用示例使用的同一个工具类：
 
 ```kotlin
-// index：0 = 简体中文，1 = 繁体中文，2 = 英文
+// index：0 = 简体中文，1 = 繁体中文，2 = 英文，3 = 日文，4 = 韩文
 LocaleUtil.changeAppLanguage(context, 2)
 ```
 
@@ -225,7 +225,7 @@ LocaleUtil.changeAppLanguage(context)
 ## 使用方法
 
 1. 启动应用。主界面显示「多语言」按钮和一条本地化问候语（`hello_world`）。
-2. 点击按钮进入语言选择页，可选简体中文、繁体中文、英文；当前选中项从 `SharedPreferences` 恢复。
+2. 点击按钮进入语言选择页，可选简体中文、繁体中文、英文、日文、韩文；当前选中项从 `SharedPreferences` 恢复。
 3. 选择语言后点击「保存」。
 4. 应用弹出成功提示并重启入口 Activity，所有可见文案改为从对应资源目录读取。
 5. 杀掉进程后重新打开，`MyApplication.onCreate()` 会再次应用已保存的语言。
@@ -242,6 +242,7 @@ LocaleUtil.changeAppLanguage(context)
 | `changeAppLanguage(context: Context, currentLanguage: Int)` | 保存索引、应用语言、弹出成功提示并重启应用。 |
 | `getUserLocale()` | 返回已保存索引对应的 `Locale`。示例中未调用该方法，详见下方说明。 |
 | `getCurrentLocale(context: Context)` | 返回当前生效的 `Locale`；API 24+ 使用 `getLocales().get(0)`，更低版本使用 `configuration.locale`。 |
+| `wrapContext(context: Context): Context` | 返回应用了已保存语言的 Context，供各 Activity 的 `attachBaseContext` 调用。 |
 | `updateLocale(context: Context, locale: Locale)` | 当目标语言与当前语言不同时，更新 `Resources` 配置。 |
 | `needUpdateLocale(context: Context, locale: Locale?)` | 目标语言与当前语言不同时返回 `true`。 |
 | `setLanguage(context: Context, newConfig: Configuration)` | 系统配置变化后重新应用已保存的语言。 |
@@ -254,6 +255,8 @@ LocaleUtil.changeAppLanguage(context)
 | `0` | `Locale.SIMPLIFIED_CHINESE` |
 | `1` | `Locale.TRADITIONAL_CHINESE` |
 | `2` | `Locale.ENGLISH` |
+| `3` | `Locale.JAPANESE` |
+| `4` | `Locale.KOREAN` |
 | 未设置（`-1`） | 跟随系统语言 |
 
 > **注意：** `getUserLocale()` 把 `1` 映射为英文、`2` 映射为繁体中文，与 `changeAppLanguage()` 的顺序相反。示例中没有任何地方调用该方法，请以上表的 `changeAppLanguage()` 映射为准。
@@ -291,6 +294,8 @@ Multi-Language/
 │       │       ├── values/              # 默认字符串（简体中文）
 │       │       ├── values-en/           # 英文字符串
 │       │       ├── values-zh-rTW/       # 繁体中文字符串
+│       │       ├── values-ja/           # 日文字符串
+│       │       ├── values-ko/           # 韩文字符串
 │       │       └── layout/              # 主界面与选择页布局
 │       ├── test/                        # 本地 JUnit 测试
 │       └── androidTest/                 # 仪器化测试
@@ -307,7 +312,7 @@ Multi-Language/
 | Android 4.4+（API 19+） | 支持；`minSdk 19`，以 API 35 编译、目标 API 34。 |
 | Android 7.1–12（API 25–31） | 支持。`Resources.updateConfiguration()` 从 API 25 起已废弃，但仍可正常使用；本示例依赖该方法。 |
 | Android 13+（API 33+） | 可以运行，但示例仍使用已废弃的 `Resources.updateConfiguration()`；在更高版本上建议改用系统提供的按应用语言 API。 |
-| 语言选项 | 仅内置简体中文、繁体中文、英文。新增语言需要提供包含全部字符串键的 `values-*` 目录。 |
+| 语言选项 | 内置简体中文、繁体中文、英文、日文、韩文。新增语言需要提供包含全部字符串键的 `values-*` 目录。 |
 | `getUserLocale()` | 索引 `1`/`2` 的映射与 `changeAppLanguage()` 相反；示例中未使用。见 [API 参考](#api-参考)。 |
 | AndroidX | 工程使用 AndroidX（`appcompat 1.6.1`）；已无 support library 依赖，因此未启用 Jetifier。 |
 | 翻译完整性 | Release 构建会执行 `lintVitalRelease`；任意 `<string>` 缺少翻译都会导致构建失败 —— 每个资源目录都必须定义完整键集。 |
@@ -334,9 +339,9 @@ Multi-Language/
 </details>
 
 <details>
-<summary><b>如何新增第四种语言？</b></summary>
+<summary><b>如何新增其他语言？</b></summary>
 
-创建 `values-<限定符>` 目录（例如 `values-ja-rJP`），复制 `values/strings.xml` 的全部键并翻译，然后在 `activity_multi_language.xml` 中添加选项，并在 `MultiLanguage` 与 `LocaleUtil` 中补上对应分支。三个位置的索引映射必须保持一致。
+创建 `values-<限定符>` 目录（例如 `values-fr`），复制 `values/strings.xml` 的全部键并翻译，然后在 `activity_multi_language.xml` 中添加选项，在 `MultiLanguage` 中使用下一个索引，并在 `LocaleUtil` 中补上对应分支。所有位置的索引映射必须保持一致。
 </details>
 
 <details>
