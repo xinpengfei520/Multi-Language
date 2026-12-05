@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Đa ngôn ngữ</string>
     <string name="multi_language">Đa ngôn ngữ</string>
-    <string name="hello_world">Xin chào thế giới!</string>
+    <string name="hello_world">你好，屏幕前的朋友</string>
     <string name="set_success">Đã lưu cài đặt</string>
     <string name="select_language">Chọn ngôn ngữ</string>
     <string name="btn_save">Lưu</string>

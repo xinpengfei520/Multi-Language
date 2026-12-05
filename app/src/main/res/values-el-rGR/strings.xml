@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Πολύγλωσσο</string>
     <string name="multi_language">Πολύγλωσσο</string>
-    <string name="hello_world">Γεια σου κόσμε!</string>
+    <string name="hello_world">你好，屏幕前的朋友</string>
     <string name="set_success">Οι ρυθμίσεις αποθηκεύτηκαν</string>
     <string name="select_language">Επιλογή γλώσσας</string>
     <string name="btn_save">Αποθήκευση</string>

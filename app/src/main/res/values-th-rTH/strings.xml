@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">หลายภาษา</string>
     <string name="multi_language">หลายภาษา</string>
-    <string name="hello_world">สวัสดีชาวโลก!</string>
+    <string name="hello_world">你好，屏幕前的朋友</string>
     <string name="set_success">บันทึกการตั้งค่าแล้ว</string>
     <string name="select_language">เลือกภาษา</string>
     <string name="btn_save">บันทึก</string>

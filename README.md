@@ -245,7 +245,7 @@ into your package, then call `LocaleUtil.changeAppLanguage(this)` from
 ## Usage
 
 1. Launch the app. The action bar shows a globe icon and the screen shows a
-   localized greeting (`hello_world`).
+   greeting (`hello_world`, the same Chinese sentence in every locale).
 2. Tap the globe to open the searchable picker. It lists all 58 language/region
    variants; type in the search box to filter, and the current selection is
    restored from `SharedPreferences`.

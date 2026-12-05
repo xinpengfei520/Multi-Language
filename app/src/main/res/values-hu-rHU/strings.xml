@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Többnyelvű</string>
     <string name="multi_language">Többnyelvű</string>
-    <string name="hello_world">Helló világ!</string>
+    <string name="hello_world">你好，屏幕前的朋友</string>
     <string name="set_success">Beállítások mentve</string>
     <string name="select_language">Nyelv kiválasztása</string>
     <string name="btn_save">Mentés</string>

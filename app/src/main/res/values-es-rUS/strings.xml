@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Multilingüe</string>
     <string name="multi_language">Multilingüe</string>
-    <string name="hello_world">¡Hola mundo!</string>
+    <string name="hello_world">你好，屏幕前的朋友</string>
     <string name="set_success">Configuración guardada</string>
     <string name="select_language">Seleccionar idioma</string>
     <string name="btn_save">Guardar</string>

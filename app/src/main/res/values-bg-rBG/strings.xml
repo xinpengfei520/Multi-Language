@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Многоезичен</string>
     <string name="multi_language">Многоезичен</string>
-    <string name="hello_world">Здравей, свят!</string>
+    <string name="hello_world">你好，屏幕前的朋友</string>
     <string name="set_success">Настройките са запазени</string>
     <string name="select_language">Избор на език</string>
     <string name="btn_save">Запази</string>

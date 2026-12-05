@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Flersproget</string>
     <string name="multi_language">Flersproget</string>
-    <string name="hello_world">Hej verden!</string>
+    <string name="hello_world">你好，屏幕前的朋友</string>
     <string name="set_success">Indstillinger gemt</string>
     <string name="select_language">Vælg sprog</string>
     <string name="btn_save">Gem</string>

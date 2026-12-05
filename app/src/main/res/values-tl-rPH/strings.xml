@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Maraming wika</string>
     <string name="multi_language">Maraming wika</string>
-    <string name="hello_world">Kumusta, mundo!</string>
+    <string name="hello_world">你好，屏幕前的朋友</string>
     <string name="set_success">Nai-save ang mga setting</string>
     <string name="select_language">Pumili ng wika</string>
     <string name="btn_save">I-save</string>
