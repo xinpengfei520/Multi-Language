@@ -8,7 +8,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![minSdk](https://img.shields.io/badge/minSdk-19-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)](https://github.com/xinpengfei520/Multi-Language)
-[![License](https://img.shields.io/badge/License-Not%20specified-lightgrey.svg)](https://github.com/xinpengfei520/Multi-Language)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Download](https://img.shields.io/badge/Download-v1.0-success.svg)](https://github.com/xinpengfei520/Multi-Language/releases/latest)
 
 [![GitHub stars](https://img.shields.io/github/stars/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/stargazers)
@@ -413,10 +413,10 @@ Please keep every resource folder in sync: if you add a string, add it to
 
 ## License
 
-This repository does not include a `LICENSE` file, and no open-source license
-is declared on GitHub. The source is publicly readable, but no permission is
-granted for reuse or redistribution. If you plan to reuse the code, ask the
-author or add a license appropriate for your project.
+Released under the [MIT License](LICENSE).
+
+Copyright (c) 2017-2026 xinpengfei520. You are free to use, modify, distribute,
+and sublicense the code, provided the copyright and permission notice are kept.
 
 ## Acknowledgements
 

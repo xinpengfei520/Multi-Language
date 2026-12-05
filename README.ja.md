@@ -8,7 +8,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![minSdk](https://img.shields.io/badge/minSdk-19-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)](https://github.com/xinpengfei520/Multi-Language)
-[![License](https://img.shields.io/badge/License-Not%20specified-lightgrey.svg)](https://github.com/xinpengfei520/Multi-Language)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Download](https://img.shields.io/badge/Download-v1.0-success.svg)](https://github.com/xinpengfei520/Multi-Language/releases/latest)
 
 [![GitHub stars](https://img.shields.io/github/stars/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/stargazers)
@@ -368,7 +368,9 @@ Multi-Language/
 
 ## ライセンス
 
-このリポジトリには `LICENSE` ファイルがなく、GitHub 上でもオープンソースライセンスが宣言されていません。ソースは公開されていますが、再利用や再配布の許可は付与されていません。コードを再利用する場合は作者に確認するか、プロジェクトに適切なライセンスを追加してください。
+本プロジェクトは [MIT License](LICENSE) で公開されています。
+
+Copyright (c) 2017-2026 xinpengfei520. 著作権と許諾表示を保持する限り、コードの使用・変更・配布・再許諾は自由です。
 
 ## 謝辞
 

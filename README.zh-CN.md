@@ -8,7 +8,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![minSdk](https://img.shields.io/badge/minSdk-19-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)](https://github.com/xinpengfei520/Multi-Language)
-[![License](https://img.shields.io/badge/License-Not%20specified-lightgrey.svg)](https://github.com/xinpengfei520/Multi-Language)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Download](https://img.shields.io/badge/Download-v1.0-success.svg)](https://github.com/xinpengfei520/Multi-Language/releases/latest)
 
 [![GitHub stars](https://img.shields.io/github/stars/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/stargazers)
@@ -368,7 +368,9 @@ Multi-Language/
 
 ## 许可证
 
-本仓库没有 `LICENSE` 文件，GitHub 上也未声明开源许可证。源码可以公开阅读，但未授予复用或再分发许可。如需复用代码，请联系作者，或为项目添加合适的许可证。
+本项目基于 [MIT License](LICENSE) 开源。
+
+Copyright (c) 2017-2026 xinpengfei520。你可以自由使用、修改、分发和再许可本项目代码，但需保留版权与许可声明。
 
 ## 致谢
 

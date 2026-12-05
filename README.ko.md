@@ -8,7 +8,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![minSdk](https://img.shields.io/badge/minSdk-19-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)](https://github.com/xinpengfei520/Multi-Language)
-[![License](https://img.shields.io/badge/License-Not%20specified-lightgrey.svg)](https://github.com/xinpengfei520/Multi-Language)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Download](https://img.shields.io/badge/Download-v1.0-success.svg)](https://github.com/xinpengfei520/Multi-Language/releases/latest)
 
 [![GitHub stars](https://img.shields.io/github/stars/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/stargazers)
@@ -368,7 +368,9 @@ Multi-Language/
 
 ## 라이선스
 
-이 저장소에는 `LICENSE` 파일이 없으며 GitHub에도 오픈소스 라이선스가 선언되어 있지 않습니다. 소스는 공개되어 있지만 재사용이나 재배포에 대한 허가는 부여되지 않습니다. 코드를 재사용하려면 작성자에게 문의하거나 프로젝트에 적절한 라이선스를 추가하세요.
+이 프로젝트는 [MIT License](LICENSE)로 공개되어 있습니다.
+
+Copyright (c) 2017-2026 xinpengfei520. 저작권 및 허가 고지를 유지하는 조건으로 코드를 자유롭게 사용, 수정, 배포, 재허가할 수 있습니다.
 
 ## 감사의 글
 
