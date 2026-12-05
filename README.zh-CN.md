@@ -9,6 +9,7 @@
 [![minSdk](https://img.shields.io/badge/minSdk-19-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![License](https://img.shields.io/badge/License-Not%20specified-lightgrey.svg)](https://github.com/xinpengfei520/Multi-Language)
+[![Download](https://img.shields.io/badge/Download-v1.0-success.svg)](https://github.com/xinpengfei520/Multi-Language/releases/latest)
 
 [![GitHub stars](https://img.shields.io/github/stars/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/network/members)
@@ -176,7 +177,11 @@ Android 根据设备语言和地区选择 `values-*` 目录。下表中的后缀
 
 ## 安装集成
 
-本仓库没有发布 APK 或 GitHub Release，需要从源码构建。
+### 方式一：下载 APK
+
+从 [GitHub Releases](https://github.com/xinpengfei520/Multi-Language/releases/latest) 下载 `app-release.apk`，在设备上安装。如系统提示，请允许安装未知来源应用。
+
+### 方式二：从源码构建
 
 ```bash
 git clone https://github.com/xinpengfei520/Multi-Language.git

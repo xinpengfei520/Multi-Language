@@ -9,6 +9,7 @@
 [![minSdk](https://img.shields.io/badge/minSdk-19-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![License](https://img.shields.io/badge/License-Not%20specified-lightgrey.svg)](https://github.com/xinpengfei520/Multi-Language)
+[![Download](https://img.shields.io/badge/Download-v1.0-success.svg)](https://github.com/xinpengfei520/Multi-Language/releases/latest)
 
 [![GitHub stars](https://img.shields.io/github/stars/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/network/members)
@@ -187,8 +188,14 @@ included**, and the picker lists all 58 entries. The base folders `values`,
 
 ## Installation
 
-There is no published APK or GitHub release for this repository, so build it
-from source.
+### Option 1: Download the APK
+
+Download `app-release.apk` from
+[GitHub Releases](https://github.com/xinpengfei520/Multi-Language/releases/latest),
+then install it on your device. You may need to allow installation from unknown
+sources.
+
+### Option 2: Build from source
 
 ```bash
 git clone https://github.com/xinpengfei520/Multi-Language.git

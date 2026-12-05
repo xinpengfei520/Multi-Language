@@ -9,6 +9,7 @@
 [![minSdk](https://img.shields.io/badge/minSdk-19-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![License](https://img.shields.io/badge/License-Not%20specified-lightgrey.svg)](https://github.com/xinpengfei520/Multi-Language)
+[![Download](https://img.shields.io/badge/Download-v1.0-success.svg)](https://github.com/xinpengfei520/Multi-Language/releases/latest)
 
 [![GitHub stars](https://img.shields.io/github/stars/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/network/members)
@@ -176,7 +177,11 @@ Android는 기기 언어와 지역에 따라 `values-*` 폴더를 선택합니�
 
 ## 설치
 
-이 저장소에는 배포된 APK나 GitHub Release가 없으므로 소스에서 빌드해야 합니다.
+### 방법 1: APK 다운로드
+
+[GitHub Releases](https://github.com/xinpengfei520/Multi-Language/releases/latest)에서 `app-release.apk`를 내려받아 기기에 설치합니다. 필요하면 알 수 없는 출처의 앱 설치를 허용하세요.
+
+### 방법 2: 소스에서 빌드
 
 ```bash
 git clone https://github.com/xinpengfei520/Multi-Language.git

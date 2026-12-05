@@ -9,6 +9,7 @@
 [![minSdk](https://img.shields.io/badge/minSdk-19-3DDC84.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)](https://github.com/xinpengfei520/Multi-Language)
 [![License](https://img.shields.io/badge/License-Not%20specified-lightgrey.svg)](https://github.com/xinpengfei520/Multi-Language)
+[![Download](https://img.shields.io/badge/Download-v1.0-success.svg)](https://github.com/xinpengfei520/Multi-Language/releases/latest)
 
 [![GitHub stars](https://img.shields.io/github/stars/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/xinpengfei520/Multi-Language.svg?style=social)](https://github.com/xinpengfei520/Multi-Language/network/members)
@@ -176,7 +177,11 @@ Android はデバイスの言語と地域に応じて `values-*` フォルダー
 
 ## インストール
 
-このリポジトリには公開済みの APK や GitHub Release がないため、ソースからビルドします。
+### 方法 1: APK をダウンロード
+
+[GitHub Releases](https://github.com/xinpengfei520/Multi-Language/releases/latest) から `app-release.apk` をダウンロードし、端末にインストールします。必要に応じて提供元不明のアプリのインストールを許可してください。
+
+### 方法 2: ソースからビルド
 
 ```bash
 git clone https://github.com/xinpengfei520/Multi-Language.git
