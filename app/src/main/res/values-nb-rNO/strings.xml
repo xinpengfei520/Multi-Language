@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Flerspråklig</string>
+    <string name="multi_language">Flerspråklig</string>
+    <string name="hello_world">Hei verden!</string>
+    <string name="set_success">Innstillinger lagret</string>
+    <string name="select_language">Velg språk</string>
+    <string name="btn_save">Lagre</string>
+    <string name="select_please">Velg et språk!</string>
+    <string name="search_language">Søk etter språk</string>
+</resources>

@@ -6,21 +6,10 @@
     android:orientation="vertical"
     tools:context="com.xpf.multi_language.MainActivity">
 
-    <Button
-        android:id="@+id/btnMultiLanguage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:background="@color/colorPrimary"
-        android:text="@string/multi_language"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp" />
-
     <TextView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="100dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:gravity="center"
         android:text="@string/hello_world"
         android:textSize="20sp" />

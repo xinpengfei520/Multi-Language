@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Daudzvalodu</string>
+    <string name="multi_language">Daudzvalodu</string>
+    <string name="hello_world">Sveika, pasaule!</string>
+    <string name="set_success">Iestatījumi saglabāti</string>
+    <string name="select_language">Izvēlēties valodu</string>
+    <string name="btn_save">Saglabāt</string>
+    <string name="select_please">Lūdzu, izvēlieties valodu!</string>
+    <string name="search_language">Meklēt valodu</string>
+</resources>

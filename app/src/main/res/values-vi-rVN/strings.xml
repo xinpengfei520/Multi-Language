@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Đa ngôn ngữ</string>
+    <string name="multi_language">Đa ngôn ngữ</string>
+    <string name="hello_world">Xin chào thế giới!</string>
+    <string name="set_success">Đã lưu cài đặt</string>
+    <string name="select_language">Chọn ngôn ngữ</string>
+    <string name="btn_save">Lưu</string>
+    <string name="select_please">Vui lòng chọn ngôn ngữ!</string>
+    <string name="search_language">Tìm ngôn ngữ</string>
+</resources>

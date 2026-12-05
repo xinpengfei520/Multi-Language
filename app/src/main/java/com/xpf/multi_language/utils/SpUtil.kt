@@ -62,6 +62,15 @@ object SpUtil {
     }
 
     /**
+     * 在一次 commit 中写入多个 int，避免迁移过程中的中间状态
+     */
+    fun saveInts(vararg values: Pair<String, Int>) {
+        val editor = mSp.edit()
+        values.forEach { (key, value) -> editor.putInt(key, value) }
+        editor.commit()
+    }
+
+    /**
      * 清除所有保存的数据（xxx.xml 仍然存在，但是内部没有数据）
      */
     fun clearAll() {

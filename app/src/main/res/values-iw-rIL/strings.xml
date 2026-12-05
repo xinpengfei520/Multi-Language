@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">רב-לשוני</string>
+    <string name="multi_language">רב-לשוני</string>
+    <string name="hello_world">שלום עולם!</string>
+    <string name="set_success">ההגדרות נשמרו</string>
+    <string name="select_language">בחירת שפה</string>
+    <string name="btn_save">שמור</string>
+    <string name="select_please">נא לבחור שפה!</string>
+    <string name="search_language">חיפוש שפה</string>
+</resources>

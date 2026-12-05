@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Mehrsprachig</string>
+    <string name="multi_language">Mehrsprachig</string>
+    <string name="hello_world">Hallo Welt!</string>
+    <string name="set_success">Einstellungen gespeichert</string>
+    <string name="select_language">Sprache auswählen</string>
+    <string name="btn_save">Speichern</string>
+    <string name="select_please">Bitte Sprache auswählen!</string>
+    <string name="search_language">Sprache suchen</string>
+</resources>

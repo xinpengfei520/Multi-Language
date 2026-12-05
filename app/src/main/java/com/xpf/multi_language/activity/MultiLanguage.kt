@@ -3,19 +3,25 @@ package com.xpf.multi_language.activity
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.EditText
 import android.widget.ImageView
-import android.widget.RadioGroup
+import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
 import com.xpf.multi_language.R
+import com.xpf.multi_language.utils.AppLanguage
 import com.xpf.multi_language.utils.LocaleUtil
-import com.xpf.multi_language.utils.SpUtil
 
 // 多语言选择页面
 class MultiLanguage : Activity(), View.OnClickListener {
 
-    private lateinit var rgLanguages: RadioGroup
+    private lateinit var etSearch: EditText
+    private lateinit var lvLanguages: ListView
+    private lateinit var adapter: ArrayAdapter<AppLanguage>
     private var currentLanguage = -1
 
     override fun attachBaseContext(newBase: Context) {
@@ -28,31 +34,50 @@ class MultiLanguage : Activity(), View.OnClickListener {
 
         findViewById<ImageView>(R.id.ivBack).setOnClickListener(this)
         findViewById<TextView>(R.id.tvSave).setOnClickListener(this)
-        rgLanguages = findViewById(R.id.rgLanguages)
+        etSearch = findViewById(R.id.etSearch)
+        lvLanguages = findViewById(R.id.lvLanguages)
 
-        initData()
-        initListener()
-    }
-
-    private fun initData() {
-        when (SpUtil.getInstance().getInt("currentLanguage", currentLanguage)) {
-            0 -> rgLanguages.check(R.id.rbSimpleChinese)
-            1 -> rgLanguages.check(R.id.rbComplexChinese)
-            2 -> rgLanguages.check(R.id.rbEnglish)
-            3 -> rgLanguages.check(R.id.rbJapanese)
-            4 -> rgLanguages.check(R.id.rbKorean)
+        currentLanguage = LocaleUtil.getSavedLanguageIndex()
+        lvLanguages.choiceMode = ListView.CHOICE_MODE_SINGLE
+        lvLanguages.setOnItemClickListener { _, _, position, _ ->
+            currentLanguage = (lvLanguages.getItemAtPosition(position) as AppLanguage).index
         }
+
+        etSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) {
+                filterLanguages(s?.toString().orEmpty())
+            }
+        })
+
+        filterLanguages("")
     }
 
-    private fun initListener() {
-        rgLanguages.setOnCheckedChangeListener { _, checkedId ->
-            when (checkedId) {
-                R.id.rbSimpleChinese -> currentLanguage = 0
-                R.id.rbComplexChinese -> currentLanguage = 1
-                R.id.rbEnglish -> currentLanguage = 2
-                R.id.rbJapanese -> currentLanguage = 3
-                R.id.rbKorean -> currentLanguage = 4
+    private fun filterLanguages(query: String) {
+        val filtered = if (query.isBlank()) {
+            LocaleUtil.languages
+        } else {
+            LocaleUtil.languages.filter {
+                it.displayName.contains(query, ignoreCase = true) ||
+                    it.tag.contains(query, ignoreCase = true)
             }
+        }
+        adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_list_item_single_choice,
+            filtered
+        )
+        lvLanguages.adapter = adapter
+        restoreSelection()
+    }
+
+    private fun restoreSelection() {
+        if (currentLanguage !in LocaleUtil.languages.indices) return
+        val position = adapter.getPosition(LocaleUtil.languages[currentLanguage])
+        if (position >= 0) {
+            lvLanguages.setItemChecked(position, true)
+            lvLanguages.setSelection(position)
         }
     }
 

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Viacjazyčné</string>
+    <string name="multi_language">Viacjazyčné</string>
+    <string name="hello_world">Ahoj svet!</string>
+    <string name="set_success">Nastavenia uložené</string>
+    <string name="select_language">Vyberte jazyk</string>
+    <string name="btn_save">Uložiť</string>
+    <string name="select_please">Vyberte jazyk!</string>
+    <string name="search_language">Hľadať jazyk</string>
+</resources>

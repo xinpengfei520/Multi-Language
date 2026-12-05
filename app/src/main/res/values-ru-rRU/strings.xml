@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Многоязычный</string>
+    <string name="multi_language">Многоязычный</string>
+    <string name="hello_world">Привет, мир!</string>
+    <string name="set_success">Настройки сохранены</string>
+    <string name="select_language">Выбор языка</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="select_please">Пожалуйста, выберите язык!</string>
+    <string name="search_language">Поиск языка</string>
+</resources>

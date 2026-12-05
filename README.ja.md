@@ -1,6 +1,6 @@
 # Multi-Language
 
-**アプリ内で実行時に言語を切り替える最小構成の Android サンプル —— 簡体字中国語・繁体字中国語・英語・日本語・韓国語に対応し、再起動後も選択を保持します。**
+**アプリ内で実行時に 58 の言語/地域バリアント（簡体字中国語からベトナム語まで）を切り替える最小構成の Android サンプル —— 再起動後も選択を保持します。**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
@@ -58,11 +58,12 @@ Android にはリソース修飾子による翻訳の仕組みが標準で備わ
 
 ## 機能
 
-- ✅ **実行時の言語切り替え** —— アプリ内の選択画面から簡体字中国語・繁体字中国語・英語・日本語・韓国語を選択できます。システム設定を開く必要はありません。
+- ✅ **実行時の言語切り替え** —— 検索可能な選択画面から 58 の言語/地域バリアントを選択できます。システム設定を開く必要はありません。
+- ✅ **タイトルバーの地球アイコン** —— アクションバー右側の地球アイコンから言語選択画面を開けます。
 - ✅ **選択の永続化** —— 選択した言語インデックスを `SharedPreferences` に保存し、起動のたびに `Application.onCreate()` で再適用します。
 - ✅ **システム変更後も維持** —— `onConfigurationChanged()` が保存済みロケールを再適用するため、システム言語の変更でアプリの設定が勝手に戻ることはありません。
 - ✅ **クリーンな再起動** —— `LocaleUtil.restartApp()` が `CLEAR_TASK | NEW_TASK` でランチャー Activity を再起動し、表示中の文字列をすべて更新します。
-- ✅ **完全なリソースセット** —— `values`、`values-en`、`values-zh-rTW`、`values-ja`、`values-ko` が同じ文字列キーを定義しているため、リソースリンクが失敗しません。
+- ✅ **完全なリソースセット** —— 表の 58 ロケールフォルダーと `values`/`values-en`/`values-ja`/`values-ko` のフォールバックが同じ 8 つの文字列キーを定義しているため、リソースリンクが失敗しません。
 - ✅ **API 19+ 対応** —— Android 7.0 以降は `Configuration#getLocales()`、それ以前は従来の `locale` フィールドで現在のロケールを取得します。
 - ✅ **フォルダー対照表** —— Android の言語・地域リソースフォルダー修飾子の一覧を収録（[言語リソースフォルダー](#言語リソースフォルダー)を参照）。
 
@@ -71,14 +72,14 @@ Android にはリソース修飾子による翻訳の仕組みが標準で備わ
 ```mermaid
 graph TB
     subgraph UI["UI 層"]
-        A["MainActivity<br/>（ランチャー）"]
-        B["MultiLanguage<br/>（言語選択画面）"]
-        A -->|"「多语言」をタップ"| B
+        A["MainActivity<br/>（ランチャー + 地球アイコン）"]
+        B["MultiLanguage<br/>（検索可能な選択画面）"]
+        A -->|"地球アイコンをタップ"| B
     end
 
     B -->|"保存：言語インデックス"| C["LocaleUtil"]
     C -->|"インデックスを保存"| D["SpUtil<br/>SharedPreferences: app_sp"]
-    C -->|"updateConfiguration()"| E["Android リソース<br/>values · values-en · values-zh-rTW · values-ja · values-ko"]
+    C -->|"updateConfiguration()"| E["Android リソース<br/>58 個のロケールフォルダー"]
     E -->|"文字列を再読み込み"| A
 
     F["MyApplication.onCreate()"] -->|"保存済みロケールを復元"| C
@@ -88,7 +89,7 @@ graph TB
 
 処理は 4 つのステップで構成されます。
 
-1. **選択** —— `MultiLanguage` が選択されたラジオボタンをインデックスに変換します。`0` は簡体字中国語、`1` は繁体字中国語、`2` は英語、`3` は日本語、`4` は韓国語です。
+1. **選択** —— `MultiLanguage` が `LocaleUtil.languages` の全項目を表示します。保存されるインデックスはそのリスト内の位置で、フォルダー表と同じ順序です。
 2. **保存と適用** —— `LocaleUtil.changeAppLanguage(context, index)` が `currentLanguage` を `SharedPreferences` に書き込み、対応する `Locale` で `Resources.updateConfiguration()` を呼びます。
 3. **復元** —— 次回起動時に `MyApplication.onCreate()` が `LocaleUtil.changeAppLanguage(context)` を呼び、Activity がレイアウトを読み込む前に保存済みインデックスを適用します。各 Activity は `attachBaseContext` で `LocaleUtil.wrapContext` も呼ぶため、Android 12+ でもレイアウトのリソースが選択した言語になります。
 4. **再起動** —— 保存後に `restartApp()` が新しいタスクで `MainActivity` を起動し、既に読み込まれた画面にも新しい文字列を反映させます。
@@ -97,7 +98,7 @@ graph TB
 
 ## 言語リソースフォルダー
 
-Android はデバイスの言語と地域に応じて `values-*` フォルダーを選択します。以下のサフィックスは標準の修飾子です。**このサンプルに含まれるのは `values`、`values-en`、`values-zh-rTW`、`values-ja`、`values-ko` のみ**で、それ以外は言語を追加する際の参照用リストです。
+Android はデバイスの言語と地域に応じて `values-*` フォルダーを選択します。以下のサフィックスは標準の修飾子です。**表のすべてのフォルダーが含まれ**、選択画面には 58 項目が表示されます。`values`、`values-en`、`values-ja`、`values-ko` はフォールバックとして残しています。
 
 | 言語 / 地域 | リソースフォルダー |
 | --- | --- |
@@ -204,14 +205,16 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 アプリには 2 つの画面があります。
 
 ```text
-MainActivity  →  ボタン「多语言」  →  MultiLanguage 選択画面  →  保存
+MainActivity  →  地球アイコン  →  MultiLanguage 選択画面  →  保存
 ```
 
 自分のコードから言語を適用するには、サンプルと同じユーティリティを呼びます。
 
 ```kotlin
-// index: 0 = 簡体字中国語、1 = 繁体字中国語、2 = 英語、3 = 日本語、4 = 韓国語
-LocaleUtil.changeAppLanguage(context, 2)
+// index は LocaleUtil.languages 内の位置（フォルダー表と同じ順序）。
+// 位置をハードコードせず、タグから解決します：
+val index = LocaleUtil.indexOfTag("en-US")
+LocaleUtil.changeAppLanguage(context, index)
 ```
 
 保存済みの選択を後から適用するには、インデックスなしのオーバーロードを呼びます。保存済みの言語を適用し、未保存の場合はシステムロケールに従います。
@@ -224,8 +227,8 @@ LocaleUtil.changeAppLanguage(context)
 
 ## 使い方
 
-1. アプリを起動します。メイン画面に「多语言」ボタンとローカライズされた挨拶（`hello_world`）が表示されます。
-2. ボタンをタップして言語選択画面を開きます。簡体字中国語・繁体字中国語・英語・日本語・韓国語から選べ、現在の選択は `SharedPreferences` から復元されます。
+1. アプリを起動します。アクションバー右側に地球アイコンが表示され、画面にローカライズされた挨拶（`hello_world`）が出ます。
+2. 地球アイコンをタップして検索可能な選択画面を開きます。58 の言語/地域バリアントが並び、検索欄で絞り込めます。現在の選択は `SharedPreferences` から復元されます。
 3. 言語を選び、「保存」をタップします。
 4. 成功トーストが表示され、ランチャー Activity が再起動します。表示中の文字列はすべて対応するリソースフォルダーから読み込まれます。
 5. アプリを終了して再度開くと、`MyApplication.onCreate()` が保存済みの言語を再適用します。
@@ -238,9 +241,11 @@ LocaleUtil.changeAppLanguage(context)
 
 | メソッド | 説明 |
 | --- | --- |
+| `val languages: List<AppLanguage>` | フォルダー表順に並んだ 58 項目。保存されるインデックスはこのリスト内の位置です。 |
+| `indexOfTag(tag: String): Int` | `en-US` などのタグに対応するインデックスを返します（不明なら `-1`）。 |
 | `changeAppLanguage(context: Context)` | 保存済みの言語インデックスを適用します。未保存の場合はシステムロケールに従います。 |
 | `changeAppLanguage(context: Context, currentLanguage: Int)` | インデックスを保存し、ロケールを適用し、成功トーストを表示してアプリを再起動します。 |
-| `getUserLocale()` | 保存済みインデックスに対応する `Locale` を返します。サンプルでは未使用です（下記の注記を参照）。 |
+| `getUserLocale()` | 保存済みインデックスに対応する `Locale` を返します（未設定なら簡体字中国語）。 |
 | `getCurrentLocale(context: Context)` | 現在有効なロケールを返します。API 24 以降は `getLocales().get(0)`、それ以前は `configuration.locale` を使用します。 |
 | `wrapContext(context: Context): Context` | 保存済みロケールを適用した Context を返します。各 Activity の `attachBaseContext` から呼びます。 |
 | `updateLocale(context: Context, locale: Locale)` | 対象ロケールが現在と異なる場合に `Resources` の設定を更新します。 |
@@ -248,18 +253,7 @@ LocaleUtil.changeAppLanguage(context)
 | `setLanguage(context: Context, newConfig: Configuration)` | システム構成の変更後に保存済みロケールを再適用します。 |
 | `restartApp(context: Context)` | `CLEAR_TASK` と `NEW_TASK` を付けて `MainActivity` を再起動します。 |
 
-`changeAppLanguage` が使用する言語インデックスの対応表：
-
-| インデックス | Locale |
-| --- | --- |
-| `0` | `Locale.SIMPLIFIED_CHINESE` |
-| `1` | `Locale.TRADITIONAL_CHINESE` |
-| `2` | `Locale.ENGLISH` |
-| `3` | `Locale.JAPANESE` |
-| `4` | `Locale.KOREAN` |
-| 未設定（`-1`） | システムロケールに従う |
-
-> **注記：** `getUserLocale()` は `1` を英語、`2` を繁体字中国語に割り当てており、`changeAppLanguage()` とは逆の順序です。このメソッドはサンプル内のどこからも呼ばれていません。上表の `changeAppLanguage()` の対応関係を使用してください。
+`AppLanguage` は `index`、`tag`（例：`de-AT`）、`locale`、母語名 `displayName` を持ちます。保存されるインデックスは `languages` 内の位置で、順序はフォルダー表と同じです。`-1` はシステムロケールに従うことを意味します。位置をハードコードせず `indexOfTag()` を使ってください。
 
 ### `SpUtil`
 
@@ -292,10 +286,12 @@ Multi-Language/
 │       │   │       └── SpUtil.kt        # SharedPreferences ヘルパー
 │       │   └── res/
 │       │       ├── values/              # 既定の文字列（簡体字中国語）
-│       │       ├── values-en/           # 英語の文字列
-│       │       ├── values-zh-rTW/       # 繁体字中国語の文字列
-│       │       ├── values-ja/           # 日本語の文字列
-│       │       ├── values-ko/           # 韓国語の文字列
+│       │       ├── values-en/           # 英語のフォールバック文字列
+│       │       ├── values-ja/           # 日本語のフォールバック文字列
+│       │       ├── values-ko/           # 韓国語のフォールバック文字列
+│       │       ├── values-*/            # 58 個のロケールフォルダー（上の表を参照）
+│       │       ├── drawable/ic_globe.xml
+│       │       ├── menu/menu_main.xml   # アクションバーの地球アイコン
 │       │       └── layout/              # メイン画面と言語選択画面のレイアウト
 │       ├── test/                        # ローカル JUnit テスト
 │       └── androidTest/                 # インストルメンテーションテスト
@@ -312,18 +308,17 @@ Multi-Language/
 | Android 4.4+（API 19+） | サポート対象。`minSdk 19`、API 35 でコンパイルし、API 34 をターゲットにしています。 |
 | Android 7.1–12（API 25–31） | サポート対象。`Resources.updateConfiguration()` は API 25 以降非推奨ですが動作します。このサンプルは同メソッドに依存しています。 |
 | Android 13+（API 33+） | 動作しますが、サンプルは引き続き非推奨の `Resources.updateConfiguration()` を使用しています。プラットフォームのアプリ別言語 API が推奨されます。 |
-| 言語オプション | 簡体字中国語・繁体字中国語・英語・日本語・韓国語を収録。言語を追加するには、すべての文字列キーを含む `values-*` フォルダーが必要です。 |
-| `getUserLocale()` | インデックス `1`/`2` の対応が `changeAppLanguage()` と逆です。サンプルでは未使用です。[API リファレンス](#api-リファレンス)を参照。 |
+| 言語オプション | フォルダー表の 58 の言語/地域バリアントをすべて収録し、それぞれ完全な文字列セットを持ちます。 |
 | AndroidX | AndroidX（`appcompat 1.6.1`）を使用しています。support library の依存は残っていないため Jetifier は有効にしていません。 |
-| 翻訳の完全性 | リリースビルドでは `lintVitalRelease` が実行され、いずれかの `<string>` に翻訳がないと失敗します。すべてのリソースフォルダーで完全なキーセットが必要です。 |
-| 一部メーカー ROM の英語問題 | 一部のメーカー製 ROM は既定の英語としてイギリス英語（`en-GB`）を使用しますが、アプリが `values-en` のみを定義していると一致するフォルダーがありません。地域を問わない `values-en`（本リポジトリの方式）を使うか、`values-en-rUS` と `values-en-rGB` の両方を用意してください。 |
+| 翻訳の完全性 | すべてのリソースフォルダーで完全なキーセットが必要です。lint は `MissingTranslation` を報告し、リリースビルドは致命的なリソース問題で失敗します。 |
+| 一部メーカー ROM の英語問題 | 対応済み：`values-en-rUS`、`values-en-rGB`、地域を問わない `values-en` をすべて収録しています。 |
 
 ## FAQ
 
 <details>
 <summary><b>スマートフォンで英語に切り替わらないのはなぜですか？</b></summary>
 
-一部のメーカーは既定の英語ロケールとしてイギリス英語（`en-GB`）を採用しています。アプリが `values-en-rUS` しか提供していない場合、Android は一致するフォルダーを見つけられず既定の文字列へフォールバックします。原作者は Redmi Note 4 でこの問題に遭遇しました。地域を問わない `values-en`（本リポジトリの方式）を使うか、`values-en-rUS` と `values-en-rGB` の両方を提供してください。
+一部のメーカーは既定の英語ロケールとしてイギリス英語（`en-GB`）を採用しています。アプリが `values-en-rUS` しか提供していない場合、Android は一致するフォルダーを見つけられず既定の文字列へフォールバックします。原作者は Redmi Note 4 でこの問題に遭遇しました。本リポジトリは `values-en-rUS`、`values-en-rGB`、地域を問わない `values-en` をすべて提供しているため対応済みです。
 </details>
 
 <details>
@@ -341,7 +336,7 @@ Multi-Language/
 <details>
 <summary><b>別の言語を追加するには？</b></summary>
 
-`values-<修飾子>` フォルダー（例：`values-fr`）を作成し、`values/strings.xml` のすべてのキーをコピーして翻訳します。その後、`activity_multi_language.xml` に選択肢を追加し、`MultiLanguage` で次のインデックスを使い、`LocaleUtil` に対応する分岐を追加します。すべての箇所でインデックスの対応を一致させてください。
+`LocaleUtil` の `LANGUAGE_TAGS` にタグを追加し、`values/strings.xml` のすべてのキーを含む `values-<修飾子>` フォルダーを作成して翻訳します。選択画面とインデックス対応は自動で更新されます。保存済みインデックスを安定させるため、`LANGUAGE_TAGS` を README のフォルダー表と同じ順序に保ってください。
 </details>
 
 <details>
@@ -360,7 +355,7 @@ Multi-Language/
 4. 分かりやすいコミットメッセージでコミットします（Conventional Commits を推奨）。
 5. 変更内容と検証方法を記載して Pull Request を開きます。
 
-すべてのリソースフォルダーを同期してください。文字列を追加する場合は、同じ Pull Request で `values`、`values-en`、`values-zh-rTW` を更新します。
+すべてのリソースフォルダーを同期してください。文字列を追加する場合は、同じ Pull Request で `values` とすべての `values-*` フォルダーを更新します。
 
 ## 作者
 

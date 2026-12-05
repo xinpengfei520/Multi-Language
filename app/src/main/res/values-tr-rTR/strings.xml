@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Çok dilli</string>
+    <string name="multi_language">Çok dilli</string>
+    <string name="hello_world">Merhaba dünya!</string>
+    <string name="set_success">Ayarlar kaydedildi</string>
+    <string name="select_language">Dil seç</string>
+    <string name="btn_save">Kaydet</string>
+    <string name="select_please">Lütfen bir dil seçin!</string>
+    <string name="search_language">Dil ara</string>
+</resources>

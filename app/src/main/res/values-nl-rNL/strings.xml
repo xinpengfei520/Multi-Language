@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Meertalig</string>
+    <string name="multi_language">Meertalig</string>
+    <string name="hello_world">Hallo wereld!</string>
+    <string name="set_success">Instellingen opgeslagen</string>
+    <string name="select_language">Taal selecteren</string>
+    <string name="btn_save">Opslaan</string>
+    <string name="select_please">Selecteer een taal!</string>
+    <string name="search_language">Taal zoeken</string>
+</resources>

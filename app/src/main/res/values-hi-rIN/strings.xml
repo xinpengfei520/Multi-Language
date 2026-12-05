@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">बहुभाषी</string>
+    <string name="multi_language">बहुभाषी</string>
+    <string name="hello_world">नमस्ते दुनिया!</string>
+    <string name="set_success">सेटिंग्स सहेजी गईं</string>
+    <string name="select_language">भाषा चुनें</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="select_please">कृपया भाषा चुनें!</string>
+    <string name="search_language">भाषा खोजें</string>
+</resources>

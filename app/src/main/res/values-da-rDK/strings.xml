@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Flersproget</string>
+    <string name="multi_language">Flersproget</string>
+    <string name="hello_world">Hej verden!</string>
+    <string name="set_success">Indstillinger gemt</string>
+    <string name="select_language">Vælg sprog</string>
+    <string name="btn_save">Gem</string>
+    <string name="select_please">Vælg venligst et sprog!</string>
+    <string name="search_language">Søg sprog</string>
+</resources>

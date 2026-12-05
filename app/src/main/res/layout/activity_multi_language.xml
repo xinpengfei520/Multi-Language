@@ -17,7 +17,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="6dp"
+            android:layout_marginStart="6dp"
             android:padding="4dp"
             android:src="@drawable/back" />
 
@@ -33,91 +33,37 @@
             android:id="@+id/tvSave"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentRight="true"
-            android:layout_centerHorizontal="true"
+            android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:layout_marginRight="20dp"
+            android:layout_marginEnd="20dp"
             android:text="@string/btn_save"
             android:textColor="#000000"
             android:textSize="16sp" />
     </RelativeLayout>
 
-    <RadioGroup
-        android:id="@+id/rgLanguages"
+    <EditText
+        android:id="@+id/etSearch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp">
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/search_background"
+        android:hint="@string/search_language"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:maxLines="1"
+        android:padding="10dp"
+        android:textSize="16sp" />
 
-        <RadioButton
-            android:id="@+id/rbSimpleChinese"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/white_shape_4dp_normal"
-            android:button="@null"
-            android:drawableRight="@drawable/rg_checked_selector"
-            android:padding="10dp"
-            android:text="简体中文"
-            android:textSize="16sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="4dp" />
-
-        <RadioButton
-            android:id="@+id/rbComplexChinese"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/white_shape_4dp_normal"
-            android:button="@null"
-            android:drawableRight="@drawable/rg_checked_selector"
-            android:padding="10dp"
-            android:text="繁體中文"
-            android:textSize="16sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="4dp" />
-
-        <RadioButton
-            android:id="@+id/rbEnglish"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/white_shape_4dp_normal"
-            android:button="@null"
-            android:drawableRight="@drawable/rg_checked_selector"
-            android:padding="10dp"
-            android:text="English"
-            android:textSize="16sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="4dp" />
-
-        <RadioButton
-            android:id="@+id/rbJapanese"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/white_shape_4dp_normal"
-            android:button="@null"
-            android:drawableRight="@drawable/rg_checked_selector"
-            android:padding="10dp"
-            android:text="日本語"
-            android:textSize="16sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="4dp" />
-
-        <RadioButton
-            android:id="@+id/rbKorean"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/white_shape_4dp_normal"
-            android:button="@null"
-            android:drawableRight="@drawable/rg_checked_selector"
-            android:padding="10dp"
-            android:text="한국어"
-            android:textSize="16sp" />
-    </RadioGroup>
+    <ListView
+        android:id="@+id/lvLanguages"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="10dp"
+        android:layout_weight="1"
+        android:choiceMode="singleChoice"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="4dp" />
 
 </LinearLayout>

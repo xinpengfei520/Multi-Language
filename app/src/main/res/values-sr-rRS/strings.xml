@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Вишејезично</string>
+    <string name="multi_language">Вишејезично</string>
+    <string name="hello_world">Здраво, свете!</string>
+    <string name="set_success">Подешавања сачувана</string>
+    <string name="select_language">Изаберите језик</string>
+    <string name="btn_save">Сачувај</string>
+    <string name="select_please">Изаберите језик!</string>
+    <string name="search_language">Претрага језика</string>
+</resources>

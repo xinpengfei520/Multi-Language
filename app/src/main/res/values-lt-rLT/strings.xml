@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Daugiakalbis</string>
+    <string name="multi_language">Daugiakalbis</string>
+    <string name="hello_world">Sveikas, pasauli!</string>
+    <string name="set_success">Nustatymai išsaugoti</string>
+    <string name="select_language">Pasirinkite kalbą</string>
+    <string name="btn_save">Išsaugoti</string>
+    <string name="select_please">Pasirinkite kalbą!</string>
+    <string name="search_language">Ieškoti kalbos</string>
+</resources>

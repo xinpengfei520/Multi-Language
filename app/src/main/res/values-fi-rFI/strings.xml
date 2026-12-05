@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Monikielinen</string>
+    <string name="multi_language">Monikielinen</string>
+    <string name="hello_world">Hei maailma!</string>
+    <string name="set_success">Asetukset tallennettu</string>
+    <string name="select_language">Valitse kieli</string>
+    <string name="btn_save">Tallenna</string>
+    <string name="select_please">Valitse kieli!</string>
+    <string name="search_language">Hae kieltä</string>
+</resources>

@@ -1,6 +1,6 @@
 # Multi-Language
 
-**앱 실행 중에 언어를 전환하는 최소 구성의 Android 샘플 — 중국어 간체, 중국어 번체, 영어, 일본어, 한국어를 지원하며 재시작 후에도 선택을 기억합니다.**
+**앱 실행 중에 58개 언어/지역 변형(중국어 간체부터 베트남어까지)을 전환하는 최소 구성의 Android 샘플 — 재시작 후에도 선택을 기억합니다.**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
@@ -58,11 +58,12 @@ Android에는 리소스 한정자를 이용한 번역 시스템이 기본으로 
 
 ## 기능
 
-- ✅ **실행 중 언어 전환** — 앱 내 선택 화면에서 중국어 간체, 중국어 번체, 영어, 일본어, 한국어를 선택할 수 있습니다. 시스템 설정으로 이동할 필요가 없습니다.
+- ✅ **실행 중 언어 전환** — 검색 가능한 선택 화면에서 58개 언어/지역 변형을 선택할 수 있습니다. 시스템 설정으로 이동할 필요가 없습니다.
+- ✅ **타이틀바 지구본 아이콘** — 액션바 오른쪽의 지구본 아이콘에서 언어 선택 화면을 엽니다.
 - ✅ **선택 저장** — 선택한 언어 인덱스를 `SharedPreferences`에 저장하고, 앱을 시작할 때마다 `Application.onCreate()`에서 다시 적용합니다.
 - ✅ **시스템 변경 후에도 유지** — `onConfigurationChanged()`가 저장된 로케일을 다시 적용하므로 시스템 언어 변경으로 앱 설정이 조용히 초기화되지 않습니다.
 - ✅ **깔끔한 재시작** — `LocaleUtil.restartApp()`이 `CLEAR_TASK | NEW_TASK`로 런처 Activity를 다시 시작하여 화면의 모든 문자열을 갱신합니다.
-- ✅ **완전한 리소스 세트** — `values`, `values-en`, `values-zh-rTW`, `values-ja`, `values-ko`가 동일한 문자열 키를 정의하므로 리소스 링크가 실패하지 않습니다.
+- ✅ **완전한 리소스 세트** — 표의 58개 로케일 폴더와 `values`/`values-en`/`values-ja`/`values-ko` 대체 폴더가 동일한 8개 문자열 키를 정의하므로 리소스 링크가 실패하지 않습니다.
 - ✅ **API 19+ 대응** — Android 7.0 이상에서는 `Configuration#getLocales()`, 그 이하에서는 기존 `locale` 필드로 현재 로케일을 읽습니다.
 - ✅ **폴더 대조표** — Android 언어/지역 리소스 폴더 한정자 전체 목록을 제공합니다([언어 리소스 폴더](#언어-리소스-폴더) 참고).
 
@@ -71,14 +72,14 @@ Android에는 리소스 한정자를 이용한 번역 시스템이 기본으로 
 ```mermaid
 graph TB
     subgraph UI["UI 계층"]
-        A["MainActivity<br/>(런처)"]
-        B["MultiLanguage<br/>(언어 선택 화면)"]
-        A -->|"多语言 버튼 탭"| B
+        A["MainActivity<br/>(런처 + 지구본 아이콘)"]
+        B["MultiLanguage<br/>(검색 가능한 선택 화면)"]
+        A -->|"지구본 아이콘 탭"| B
     end
 
     B -->|"저장: 언어 인덱스"| C["LocaleUtil"]
     C -->|"인덱스 저장"| D["SpUtil<br/>SharedPreferences: app_sp"]
-    C -->|"updateConfiguration()"| E["Android 리소스<br/>values · values-en · values-zh-rTW · values-ja · values-ko"]
+    C -->|"updateConfiguration()"| E["Android 리소스<br/>58개 로케일 폴더"]
     E -->|"문자열 다시 로드"| A
 
     F["MyApplication.onCreate()"] -->|"저장된 로케일 복원"| C
@@ -88,7 +89,7 @@ graph TB
 
 흐름은 네 단계로 구성됩니다.
 
-1. **선택** — `MultiLanguage`가 선택된 라디오 버튼을 인덱스로 변환합니다. `0`은 중국어 간체, `1`은 중국어 번체, `2`는 영어, `3`은 일본어, `4`는 한국어입니다.
+1. **선택** — `MultiLanguage`가 `LocaleUtil.languages`의 모든 항목을 표시합니다. 저장되는 인덱스는 이 목록에서의 위치이며 폴더 표 순서와 같습니다.
 2. **저장 및 적용** — `LocaleUtil.changeAppLanguage(context, index)`가 `currentLanguage`를 `SharedPreferences`에 쓰고, 해당 `Locale`로 `Resources.updateConfiguration()`을 호출합니다.
 3. **복원** — 다음 실행 시 `MyApplication.onCreate()`가 `LocaleUtil.changeAppLanguage(context)`를 호출하여 Activity가 레이아웃을 로드하기 전에 저장된 인덱스를 적용합니다. 각 Activity는 `attachBaseContext`에서 `LocaleUtil.wrapContext`도 호출하므로 Android 12+에서도 레이아웃 리소스가 선택한 언어로 표시됩니다.
 4. **재시작** — 저장 후 `restartApp()`이 새 태스크로 `MainActivity`를 시작하여 이미 로드된 화면도 새 문자열을 읽도록 합니다.
@@ -97,7 +98,7 @@ graph TB
 
 ## 언어 리소스 폴더
 
-Android는 기기 언어와 지역에 따라 `values-*` 폴더를 선택합니다. 아래 접미사는 표준 한정자입니다. **이 샘플에 포함된 폴더는 `values`, `values-en`, `values-zh-rTW`, `values-ja`, `values-ko`뿐**이며, 나머지는 언어를 추가할 때 참고하는 목록입니다.
+Android는 기기 언어와 지역에 따라 `values-*` 폴더를 선택합니다. 아래 접미사는 표준 한정자입니다. **표의 모든 폴더가 포함되어 있고** 선택 화면에는 58개 항목이 표시됩니다. `values`, `values-en`, `values-ja`, `values-ko`는 대체(fallback) 폴더로 유지합니다.
 
 | 언어 / 지역 | 리소스 폴더 |
 | --- | --- |
@@ -204,14 +205,16 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 앱에는 두 개의 화면이 있습니다.
 
 ```text
-MainActivity  →  "多语言" 버튼  →  MultiLanguage 선택 화면  →  저장
+MainActivity  →  지구본 아이콘  →  MultiLanguage 선택 화면  →  저장
 ```
 
 자신의 코드에서 언어를 적용하려면 샘플과 같은 유틸리티를 호출합니다.
 
 ```kotlin
-// index: 0 = 중국어 간체, 1 = 중국어 번체, 2 = 영어, 3 = 일본어, 4 = 한국어
-LocaleUtil.changeAppLanguage(context, 2)
+// index는 LocaleUtil.languages에서의 위치(폴더 표 순서)입니다.
+// 위치를 하드코딩하지 말고 태그로 찾으세요:
+val index = LocaleUtil.indexOfTag("en-US")
+LocaleUtil.changeAppLanguage(context, index)
 ```
 
 저장된 선택을 나중에 적용하려면 인덱스가 없는 오버로드를 호출합니다. 저장된 언어를 적용하며, 저장된 값이 없으면 시스템 로케일을 따릅니다.
@@ -224,8 +227,8 @@ LocaleUtil.changeAppLanguage(context)
 
 ## 사용 방법
 
-1. 앱을 실행합니다. 메인 화면에 "多语言" 버튼과 현지화된 인사말(`hello_world`)이 표시됩니다.
-2. 버튼을 눌러 언어 선택 화면을 엽니다. 중국어 간체, 중국어 번체, 영어, 일본어, 한국어 중에서 선택할 수 있으며 현재 선택은 `SharedPreferences`에서 복원됩니다.
+1. 앱을 실행합니다. 액션바 오른쪽에 지구본 아이콘이 표시되고 화면에 현지화된 인사말(`hello_world`)이 나옵니다.
+2. 지구본 아이콘을 눌러 검색 가능한 선택 화면을 엽니다. 58개 언어/지역 변형이 나열되며 검색창으로 필터링할 수 있습니다. 현재 선택은 `SharedPreferences`에서 복원됩니다.
 3. 언어를 선택하고 "保存"을 누릅니다.
 4. 성공 토스트가 표시되고 런처 Activity가 재시작됩니다. 화면의 모든 문자열은 이제 해당 리소스 폴더에서 읽습니다.
 5. 앱을 종료했다가 다시 열면 `MyApplication.onCreate()`가 저장된 언어를 다시 적용합니다.
@@ -238,9 +241,11 @@ LocaleUtil.changeAppLanguage(context)
 
 | 메서드 | 설명 |
 | --- | --- |
+| `val languages: List<AppLanguage>` | 폴더 표 순서로 정렬된 58개 항목. 저장되는 인덱스는 이 목록에서의 위치입니다. |
+| `indexOfTag(tag: String): Int` | `en-US` 같은 태그의 인덱스를 반환하며, 없으면 `-1`입니다. |
 | `changeAppLanguage(context: Context)` | 저장된 언어 인덱스를 적용합니다. 저장된 값이 없으면 시스템 로케일을 따릅니다. |
 | `changeAppLanguage(context: Context, currentLanguage: Int)` | 인덱스를 저장하고 로케일을 적용한 뒤 성공 토스트를 표시하고 앱을 재시작합니다. |
-| `getUserLocale()` | 저장된 인덱스에 해당하는 `Locale`을 반환합니다. 샘플에서는 호출하지 않습니다(아래 참고). |
+| `getUserLocale()` | 저장된 인덱스에 해당하는 `Locale`을 반환합니다(미설정 시 중국어 간체). |
 | `getCurrentLocale(context: Context)` | 현재 적용된 로케일을 반환합니다. API 24 이상은 `getLocales().get(0)`, 그 이하는 `configuration.locale`을 사용합니다. |
 | `wrapContext(context: Context): Context` | 저장된 로케일을 적용한 Context를 반환합니다. 각 Activity의 `attachBaseContext`에서 호출합니다. |
 | `updateLocale(context: Context, locale: Locale)` | 대상 로케일이 현재와 다를 때 `Resources` 구성을 업데이트합니다. |
@@ -248,18 +253,7 @@ LocaleUtil.changeAppLanguage(context)
 | `setLanguage(context: Context, newConfig: Configuration)` | 시스템 구성 변경 후 저장된 로케일을 다시 적용합니다. |
 | `restartApp(context: Context)` | `CLEAR_TASK`와 `NEW_TASK`로 `MainActivity`를 재시작합니다. |
 
-`changeAppLanguage`가 사용하는 언어 인덱스 매핑:
-
-| 인덱스 | Locale |
-| --- | --- |
-| `0` | `Locale.SIMPLIFIED_CHINESE` |
-| `1` | `Locale.TRADITIONAL_CHINESE` |
-| `2` | `Locale.ENGLISH` |
-| `3` | `Locale.JAPANESE` |
-| `4` | `Locale.KOREAN` |
-| 미설정(`-1`) | 시스템 로케일 따르기 |
-
-> **참고:** `getUserLocale()`는 `1`을 영어, `2`를 중국어 번체로 매핑하여 `changeAppLanguage()`와 순서가 반대입니다. 이 메서드는 샘플 어디에서도 호출되지 않습니다. 위 표의 `changeAppLanguage()` 매핑을 사용하세요.
+`AppLanguage`는 `index`, `tag`(예: `de-AT`), `locale`, 모국어 이름 `displayName`을 가집니다. 저장되는 인덱스는 `languages`에서의 위치이며 폴더 표 순서와 같습니다. `-1`은 시스템 로케일을 따른다는 뜻입니다. 위치를 하드코딩하지 말고 `indexOfTag()`를 사용하세요.
 
 ### `SpUtil`
 
@@ -292,10 +286,12 @@ Multi-Language/
 │       │   │       └── SpUtil.kt        # SharedPreferences 헬퍼
 │       │   └── res/
 │       │       ├── values/              # 기본 문자열(중국어 간체)
-│       │       ├── values-en/           # 영어 문자열
-│       │       ├── values-zh-rTW/       # 중국어 번체 문자열
-│       │       ├── values-ja/           # 일본어 문자열
-│       │       ├── values-ko/           # 한국어 문자열
+│       │       ├── values-en/           # 영어 대체 문자열
+│       │       ├── values-ja/           # 일본어 대체 문자열
+│       │       ├── values-ko/           # 한국어 대체 문자열
+│       │       ├── values-*/            # 58개 로케일 폴더(위 표 참고)
+│       │       ├── drawable/ic_globe.xml
+│       │       ├── menu/menu_main.xml   # 액션바 지구본 아이콘
 │       │       └── layout/              # 메인 화면과 선택 화면 레이아웃
 │       ├── test/                        # 로컬 JUnit 테스트
 │       └── androidTest/                 # 계측 테스트
@@ -312,18 +308,17 @@ Multi-Language/
 | Android 4.4+(API 19+) | 지원 대상입니다. `minSdk 19`, API 35로 컴파일하고 API 34를 대상으로 합니다. |
 | Android 7.1–12(API 25–31) | 지원 대상입니다. `Resources.updateConfiguration()`은 API 25부터 사용 중단되었지만 계속 동작하며, 이 샘플은 해당 메서드에 의존합니다. |
 | Android 13+(API 33+) | 동작하지만 샘플은 여전히 사용 중단된 `Resources.updateConfiguration()`을 사용합니다. 플랫폼의 앱별 언어 API 사용을 권장합니다. |
-| 언어 옵션 | 중국어 간체, 중국어 번체, 영어, 일본어, 한국어를 포함합니다. 다른 언어를 추가하려면 모든 문자열 키를 포함한 `values-*` 폴더가 필요합니다. |
-| `getUserLocale()` | 인덱스 `1`/`2` 매핑이 `changeAppLanguage()`와 반대입니다. 샘플에서는 사용하지 않습니다. [API 레퍼런스](#api-레퍼런스) 참고. |
+| 언어 옵션 | 폴더 표의 58개 언어/지역 변형을 모두 포함하며 각각 전체 문자열 세트를 가집니다. |
 | AndroidX | AndroidX(`appcompat 1.6.1`)를 사용합니다. support library 의존성이 남아 있지 않아 Jetifier를 활성화하지 않았습니다. |
-| 번역 완전성 | 릴리스 빌드에서 `lintVitalRelease`가 실행되며, `<string>`에 번역이 없으면 실패합니다. 모든 리소스 폴더에 전체 키 세트가 있어야 합니다. |
-| 일부 제조사 ROM의 영어 문제 | 일부 제조사 ROM은 기본 영어 로케일로 영국 영어(`en-GB`)를 사용하지만 앱이 `values-en`만 정의하면 일치하는 폴더가 없습니다. 지역에 무관한 `values-en`(이 저장소의 방식)을 사용하거나 `values-en-rUS`와 `values-en-rGB`를 모두 제공하세요. |
+| 번역 완전성 | 모든 리소스 폴더에 전체 키 세트가 있어야 합니다. lint는 `MissingTranslation`을 보고하며, 릴리스 빌드는 치명적인 리소스 문제에서 실패합니다. |
+| 일부 제조사 ROM의 영어 문제 | 해결됨: `values-en-rUS`, `values-en-rGB`, 지역에 무관한 `values-en`을 모두 제공합니다. |
 
 ## FAQ
 
 <details>
 <summary><b>휴대폰에서 영어로 바뀌지 않는 이유는 무엇인가요?</b></summary>
 
-일부 제조사는 기본 영어 로케일로 영국 영어(`en-GB`)를 사용합니다. 앱이 `values-en-rUS`만 제공하면 Android가 일치하는 폴더를 찾지 못하고 기본 문자열로 대체합니다. 원작자는 Redmi Note 4에서 이 문제를 겪었습니다. 지역에 무관한 `values-en`(이 저장소의 방식)을 사용하거나 `values-en-rUS`와 `values-en-rGB`를 모두 제공하세요.
+일부 제조사는 기본 영어 로케일로 영국 영어(`en-GB`)를 사용합니다. 앱이 `values-en-rUS`만 제공하면 Android가 일치하는 폴더를 찾지 못하고 기본 문자열로 대체합니다. 원작자는 Redmi Note 4에서 이 문제를 겪었습니다. 이 저장소는 `values-en-rUS`, `values-en-rGB`, 지역에 무관한 `values-en`을 모두 제공하므로 해결되었습니다.
 </details>
 
 <details>
@@ -341,7 +336,7 @@ Multi-Language/
 <details>
 <summary><b>다른 언어를 추가하려면 어떻게 하나요?</b></summary>
 
-`values-<한정자>` 폴더(예: `values-fr`)를 만들고 `values/strings.xml`의 모든 키를 복사해 번역합니다. 그런 다음 `activity_multi_language.xml`에 항목을 추가하고 `MultiLanguage`에서 다음 인덱스를 사용하며 `LocaleUtil`에 해당 분기를 추가합니다. 모든 위치의 인덱스 매핑을 반드시 일치시키세요.
+`LocaleUtil`의 `LANGUAGE_TAGS`에 태그를 추가하고, `values/strings.xml`의 모든 키를 포함한 `values-<한정자>` 폴더를 만들어 번역합니다. 선택 화면과 인덱스 매핑은 자동으로 갱신됩니다. 저장된 인덱스를 안정적으로 유지하려면 `LANGUAGE_TAGS`를 README 폴더 표와 같은 순서로 유지하세요.
 </details>
 
 <details>
@@ -360,7 +355,7 @@ Multi-Language/
 4. 명확한 메시지로 커밋합니다(Conventional Commits 권장).
 5. 변경 내용과 검증 방법을 설명하여 Pull Request를 엽니다.
 
-모든 리소스 폴더를 동기화하세요. 문자열을 추가할 때는 같은 Pull Request에서 `values`, `values-en`, `values-zh-rTW`를 함께 업데이트합니다.
+모든 리소스 폴더를 동기화하세요. 문자열을 추가할 때는 같은 Pull Request에서 `values`와 모든 `values-*` 폴더를 함께 업데이트합니다.
 
 ## 작성자
 

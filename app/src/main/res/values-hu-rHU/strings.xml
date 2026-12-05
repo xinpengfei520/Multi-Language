@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Többnyelvű</string>
+    <string name="multi_language">Többnyelvű</string>
+    <string name="hello_world">Helló világ!</string>
+    <string name="set_success">Beállítások mentve</string>
+    <string name="select_language">Nyelv kiválasztása</string>
+    <string name="btn_save">Mentés</string>
+    <string name="select_please">Válasszon nyelvet!</string>
+    <string name="search_language">Nyelv keresése</string>
+</resources>

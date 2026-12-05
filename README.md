@@ -1,6 +1,6 @@
 # Multi-Language
 
-**A minimal Android sample that switches the app language at runtime — Simplified Chinese, Traditional Chinese, English, Japanese, and Korean — and remembers the choice across restarts.**
+**A minimal Android sample that switches the app language at runtime across 58 language and region variants — from Simplified Chinese to Vietnamese — and remembers the choice across restarts.**
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -64,11 +64,12 @@ folders that are already in `app/src/main/res`.
 
 ## Features
 
-- ✅ **Runtime language switching** — choose 简体中文, 繁體中文, English, 日本語, or 한국어 from an in-app picker; no system-settings trip required.
+- ✅ **Runtime language switching** — choose from 58 language/region variants in a searchable picker; no system-settings trip required.
+- ✅ **Globe action in the title bar** — the language picker opens from a globe icon on the right of the action bar.
 - ✅ **Persisted choice** — the selected language index is stored in `SharedPreferences` and re-applied in `Application.onCreate()` on every launch.
 - ✅ **Survives system changes** — `onConfigurationChanged()` re-applies the saved locale, so a system language change does not silently reset the app.
 - ✅ **Clean restart** — `LocaleUtil.restartApp()` relaunches the launcher activity with `CLEAR_TASK | NEW_TASK` so all visible strings refresh.
-- ✅ **Complete resource sets** — `values`, `values-en`, `values-zh-rTW`, `values-ja`, and `values-ko` each define the same string keys, so resource linking never fails.
+- ✅ **Complete resource sets** — all 58 locale folders plus the `values`/`values-en`/`values-ja`/`values-ko` fallbacks define the same eight string keys, so resource linking never fails.
 - ✅ **API 19+ aware** — reads the current locale through `Configuration#getLocales()` on Android 7.0+ and the legacy `locale` field below it.
 - ✅ **Folder reference table** — a full list of Android language/region resource-folder qualifiers (see [Locale resource folders](#locale-resource-folders)).
 
@@ -77,14 +78,14 @@ folders that are already in `app/src/main/res`.
 ```mermaid
 graph TB
     subgraph UI["UI layer"]
-        A["MainActivity<br/>(launcher)"]
-        B["MultiLanguage<br/>(language picker)"]
-        A -->|"tap 多语言"| B
+        A["MainActivity<br/>(launcher + globe action)"]
+        B["MultiLanguage<br/>(searchable picker)"]
+        A -->|"tap globe"| B
     end
 
     B -->|"Save: language index"| C["LocaleUtil"]
     C -->|"save index"| D["SpUtil<br/>SharedPreferences: app_sp"]
-    C -->|"updateConfiguration()"| E["Android resources<br/>values · values-en · values-zh-rTW · values-ja · values-ko"]
+    C -->|"updateConfiguration()"| E["Android resources<br/>58 locale folders"]
     E -->|"strings reload"| A
 
     F["MyApplication.onCreate()"] -->|"restore saved locale"| C
@@ -94,7 +95,7 @@ graph TB
 
 The flow has four steps:
 
-1. **Select** — `MultiLanguage` maps the checked radio button to an index: `0` = Simplified Chinese, `1` = Traditional Chinese, `2` = English, `3` = Japanese, `4` = Korean.
+1. **Select** — `MultiLanguage` renders every entry in `LocaleUtil.languages`; the saved index is the item's position in that list, which follows the folder-table order.
 2. **Persist and apply** — `LocaleUtil.changeAppLanguage(context, index)` writes `currentLanguage` to `SharedPreferences` and calls `Resources.updateConfiguration()` with the matching `Locale`.
 3. **Restore** — on the next launch, `MyApplication.onCreate()` calls `LocaleUtil.changeAppLanguage(context)`, which reads the saved index and applies it before any activity inflates. Each activity also overrides `attachBaseContext` with `LocaleUtil.wrapContext`, so its layout resources use the saved language on Android 12+.
 4. **Restart** — after saving, `restartApp()` starts `MainActivity` with a fresh task so already-inflated screens pick up the new strings.
@@ -105,9 +106,9 @@ follows the system locale instead of forcing a language.
 ## Locale resource folders
 
 Android selects a `values-*` folder from the device language and region. The
-suffixes below are the standard qualifiers; **this demo only ships
-`values`, `values-en`, `values-zh-rTW`, `values-ja`, and `values-ko`** — the rest
-is a reference list for adding more languages.
+suffixes below are the standard qualifiers; **every folder in the table is
+included**, and the picker lists all 58 entries. The base folders `values`,
+`values-en`, `values-ja`, and `values-ko` remain as fallbacks.
 
 | Language / region | Resource folder |
 | --- | --- |
@@ -218,14 +219,16 @@ use; you need JDK 17+ and Android SDK Platform 35 installed.
 The two entry points are the launcher activity and the picker:
 
 ```text
-MainActivity  →  button "多语言"  →  MultiLanguage picker  →  Save
+MainActivity  →  globe action  →  MultiLanguage picker  →  Save
 ```
 
 To apply a language from your own code, call the same utility the sample uses:
 
 ```kotlin
-// index: 0 = Simplified Chinese, 1 = Traditional Chinese, 2 = English, 3 = Japanese, 4 = Korean
-LocaleUtil.changeAppLanguage(context, 2)
+// The index is the position in LocaleUtil.languages (folder-table order).
+// Resolve a tag instead of hard-coding a position:
+val index = LocaleUtil.indexOfTag("en-US")
+LocaleUtil.changeAppLanguage(context, index)
 ```
 
 To read the persisted selection later, call the no-index overload. It applies
@@ -241,11 +244,11 @@ into your package, then call `LocaleUtil.changeAppLanguage(this)` from
 
 ## Usage
 
-1. Launch the app. The main screen shows a **多语言** button and a localized
-   greeting (`hello_world`).
-2. Tap the button to open the language picker. It offers 简体中文, 繁體中文,
-   English, 日本語, and 한국어; the current selection is restored from
-   `SharedPreferences`.
+1. Launch the app. The action bar shows a globe icon and the screen shows a
+   localized greeting (`hello_world`).
+2. Tap the globe to open the searchable picker. It lists all 58 language/region
+   variants; type in the search box to filter, and the current selection is
+   restored from `SharedPreferences`.
 3. Pick a language and tap **保存 / Save**.
 4. The app shows a success toast and restarts the launcher activity. Every
    visible string is now read from the matching resource folder.
@@ -261,9 +264,11 @@ Tapping **Save** without selecting anything shows the
 
 | Method | Description |
 | --- | --- |
+| `val languages: List<AppLanguage>` | The 58 variants, ordered like the folder table; the saved index is the position in this list. |
+| `indexOfTag(tag: String): Int` | Returns the index for a tag such as `en-US`, or `-1` when unknown. |
 | `changeAppLanguage(context: Context)` | Applies the saved language index; falls back to the system locale when no choice was saved. |
 | `changeAppLanguage(context: Context, currentLanguage: Int)` | Saves the index, applies the locale, shows a success toast, and restarts the app. |
-| `getUserLocale()` | Returns the `Locale` for the saved index. Not called by the sample — see the note below. |
+| `getUserLocale()` | Returns the `Locale` for the saved index (Simplified Chinese when unset). |
 | `getCurrentLocale(context: Context)` | Returns the active locale; uses `getLocales().get(0)` on API 24+ and `configuration.locale` below it. |
 | `wrapContext(context: Context): Context` | Returns a Context whose resources use the saved locale; called from each activity's `attachBaseContext`. |
 | `updateLocale(context: Context, locale: Locale)` | Updates `Resources` configuration with the given locale when it differs from the current one. |
@@ -271,20 +276,10 @@ Tapping **Save** without selecting anything shows the
 | `setLanguage(context: Context, newConfig: Configuration)` | Re-applies the saved locale after a system configuration change. |
 | `restartApp(context: Context)` | Restarts `MainActivity` with `CLEAR_TASK` and `NEW_TASK`. |
 
-Language index mapping used by `changeAppLanguage`:
-
-| Index | Locale |
-| --- | --- |
-| `0` | `Locale.SIMPLIFIED_CHINESE` |
-| `1` | `Locale.TRADITIONAL_CHINESE` |
-| `2` | `Locale.ENGLISH` |
-| `3` | `Locale.JAPANESE` |
-| `4` | `Locale.KOREAN` |
-| unset (`-1`) | Follow the system locale |
-
-> **Note:** `getUserLocale()` maps `1` to English and `2` to Traditional
-> Chinese — the reverse of `changeAppLanguage()`. The method is not used
-> anywhere in the sample. Use the `changeAppLanguage()` mapping above.
+`AppLanguage` carries `index`, `tag` (for example `de-AT`), `locale`, and a
+native `displayName`. The saved index is the item's position in `languages`,
+which follows the folder-table order; `-1` means "follow the system locale".
+Use `indexOfTag()` instead of hard-coding a position.
 
 ### `SpUtil`
 
@@ -318,10 +313,12 @@ Multi-Language/
 │       │   │       └── SpUtil.kt        # SharedPreferences helper
 │       │   └── res/
 │       │       ├── values/              # default strings (Simplified Chinese)
-│       │       ├── values-en/           # English strings
-│       │       ├── values-zh-rTW/       # Traditional Chinese strings
-│       │       ├── values-ja/           # Japanese strings
-│       │       ├── values-ko/           # Korean strings
+│       │       ├── values-en/           # English fallback strings
+│       │       ├── values-ja/           # Japanese fallback strings
+│       │       ├── values-ko/           # Korean fallback strings
+│       │       ├── values-*/            # 58 locale folders (see the table above)
+│       │       ├── drawable/ic_globe.xml
+│       │       ├── menu/menu_main.xml   # globe action in the action bar
 │       │       └── layout/              # main screen and picker layouts
 │       ├── test/                        # local JUnit test
 │       └── androidTest/                 # instrumented test
@@ -338,11 +335,10 @@ Multi-Language/
 | Android 4.4+ (API 19+) | Supported; `minSdk 19`, compiled against API 35 and targeted at API 34. |
 | Android 7.1–12 (API 25–31) | Supported. `Resources.updateConfiguration()` is deprecated from API 25 onward but still works; this sample relies on it. |
 | Android 13+ (API 33+) | Runs, but the sample still uses the deprecated `Resources.updateConfiguration()`; the platform per-app language API is the recommended alternative there. |
-| Language options | Simplified Chinese, Traditional Chinese, English, Japanese, and Korean are shipped. Adding another language requires a matching `values-*` folder with every string key. |
-| `getUserLocale()` | Maps index `1`/`2` in the opposite order from `changeAppLanguage()`; unused by the sample. See [API reference](#api-reference). |
+| Language options | All 58 language/region variants in the folder table are shipped, each with a full string set. |
 | AndroidX | The app uses AndroidX (`appcompat 1.6.1`); Jetifier is not enabled because no support-library dependency remains. |
-| Translation completeness | A release build runs `lintVitalRelease`; a missing translation for any `<string>` fails it — every resource folder must define the full key set. |
-| Vivo / Xiaomi English quirk | Some OEM ROMs default to British English (`en-GB`) while the app only defines `values-en`. Name the folder `values-en` (region-agnostic) or add both `values-en-rUS` and `values-en-rGB`. |
+| Translation completeness | Every resource folder must define the full key set; lint reports `MissingTranslation`, and release builds fail on fatal resource issues. |
+| Vivo / Xiaomi English quirk | Covered: `values-en-rUS`, `values-en-rGB`, and the region-agnostic `values-en` are all shipped. |
 
 ## FAQ
 
@@ -350,10 +346,10 @@ Multi-Language/
 <summary><b>Why does English not change on my phone?</b></summary>
 
 Some phone vendors ship British English (`en-GB`) as their default English
-locale. If the app only provides `values-en-rUS`, Android finds no matching
-folder and falls back to the default strings. The original author hit this on a
-Redmi Note 4. Use the region-agnostic `values-en` folder (as this repo does), or
-provide both `values-en-rUS` and `values-en-rGB`.
+locale. If an app only provides `values-en-rUS`, Android finds no matching folder
+and falls back to the default strings; the original author hit this on a Redmi
+Note 4. This repo now ships `values-en-rUS`, `values-en-rGB`, and the
+region-agnostic `values-en`, so British English is covered.
 </details>
 
 <details>
@@ -376,10 +372,10 @@ instead of forcing Chinese or English.
 <details>
 <summary><b>How do I add another language?</b></summary>
 
-Create a `values-<qualifier>` folder (for example `values-fr`), copy every key
-from `values/strings.xml`, translate the values, then add an option to
-`activity_multi_language.xml`, the next index in `MultiLanguage`, and matching
-branches in `LocaleUtil`. Keep the index mapping consistent everywhere.
+Add the tag to `LANGUAGE_TAGS` in `LocaleUtil`, create a `values-<qualifier>`
+folder with every key from `values/strings.xml`, and translate the values. The
+picker and index mapping update automatically; keep `LANGUAGE_TAGS` aligned with
+the README folder table so the persisted indices stay stable.
 </details>
 
 <details>
@@ -402,7 +398,7 @@ compatibility fixes, and documentation improvements.
 5. Open a pull request describing what you changed and how you tested it.
 
 Please keep every resource folder in sync: if you add a string, add it to
-`values`, `values-en`, and `values-zh-rTW` in the same pull request.
+`values` and every `values-*` folder in the same pull request.
 
 ## Author
 

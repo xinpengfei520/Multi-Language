@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Multilingv</string>
+    <string name="multi_language">Multilingv</string>
+    <string name="hello_world">Salut, lume!</string>
+    <string name="set_success">Setări salvate</string>
+    <string name="select_language">Selectați limba</string>
+    <string name="btn_save">Salvează</string>
+    <string name="select_please">Vă rugăm să selectați o limbă!</string>
+    <string name="search_language">Căutați limba</string>
+</resources>

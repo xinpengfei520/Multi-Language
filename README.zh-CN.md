@@ -1,6 +1,6 @@
 # Multi-Language
 
-**一个极简的 Android 示例：在应用内运行时切换语言 —— 简体中文、繁体中文、英文、日文、韩文 —— 并在重启后记住用户的选择。**
+**一个极简的 Android 示例：在应用内运行时切换 58 种语言/地区变体 —— 从简体中文到越南语 —— 并在重启后记住用户的选择。**
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -58,11 +58,12 @@ Android 自带基于资源限定符的翻译机制，但很多应用只测试系
 
 ## 功能特性
 
-- ✅ **运行时切换语言** —— 在应用内选择器中选择简体中文、繁体中文、英文、日文或韩文，无需进入系统设置。
+- ✅ **运行时切换语言** —— 在可搜索的选择器中选择 58 种语言/地区变体，无需进入系统设置。
+- ✅ **标题栏地球入口** —— 点击标题栏右侧的地球图标即可打开语言选择页。
 - ✅ **持久化选择** —— 所选语言索引保存在 `SharedPreferences`，每次启动时在 `Application.onCreate()` 中重新应用。
 - ✅ **系统变化后仍生效** —— `onConfigurationChanged()` 会重新应用已保存的语言，系统语言变化不会悄悄重置应用。
 - ✅ **干净重启** —— `LocaleUtil.restartApp()` 以 `CLEAR_TASK | NEW_TASK` 重新启动入口 Activity，让所有可见文案立即刷新。
-- ✅ **完整资源集** —— `values`、`values-en`、`values-zh-rTW`、`values-ja`、`values-ko` 定义了相同的字符串键，资源链接不会失败。
+- ✅ **完整资源集** —— 目录表中的全部 58 个语言目录与 `values`/`values-en`/`values-ja`/`values-ko` 回退目录都定义了相同的 8 个字符串键，资源链接不会失败。
 - ✅ **兼容 API 19+** —— Android 7.0 及以上通过 `Configuration#getLocales()` 读取当前语言，低版本使用旧的 `locale` 字段。
 - ✅ **目录对照表** —— 完整的 Android 语言/地区资源目录限定符列表（见[语言资源目录](#语言资源目录)）。
 
@@ -71,14 +72,14 @@ Android 自带基于资源限定符的翻译机制，但很多应用只测试系
 ```mermaid
 graph TB
     subgraph UI["UI 层"]
-        A["MainActivity<br/>（入口）"]
-        B["MultiLanguage<br/>（语言选择页）"]
-        A -->|"点击 多语言"| B
+        A["MainActivity<br/>（入口 + 地球按钮）"]
+        B["MultiLanguage<br/>（可搜索选择页）"]
+        A -->|"点击地球"| B
     end
 
     B -->|"保存：语言索引"| C["LocaleUtil"]
     C -->|"保存索引"| D["SpUtil<br/>SharedPreferences: app_sp"]
-    C -->|"updateConfiguration()"| E["Android 资源<br/>values · values-en · values-zh-rTW · values-ja · values-ko"]
+    C -->|"updateConfiguration()"| E["Android 资源<br/>58 个语言目录"]
     E -->|"重新加载字符串"| A
 
     F["MyApplication.onCreate()"] -->|"恢复已保存语言"| C
@@ -88,7 +89,7 @@ graph TB
 
 整个流程分四步：
 
-1. **选择** —— `MultiLanguage` 把选中的单选按钮映射为索引：`0` 为简体中文，`1` 为繁体中文，`2` 为英文，`3` 为日文，`4` 为韩文。
+1. **选择** —— `MultiLanguage` 渲染 `LocaleUtil.languages` 中的全部条目；保存的索引就是条目在该列表中的位置，顺序与资源目录表一致。
 2. **保存并应用** —— `LocaleUtil.changeAppLanguage(context, index)` 把 `currentLanguage` 写入 `SharedPreferences`，并用对应的 `Locale` 调用 `Resources.updateConfiguration()`。
 3. **恢复** —— 下次启动时，`MyApplication.onCreate()` 调用 `LocaleUtil.changeAppLanguage(context)`，在任何 Activity 加载布局之前读取并应用已保存的索引。每个 Activity 还会在 `attachBaseContext` 中调用 `LocaleUtil.wrapContext`，使布局资源在 Android 12+ 上也使用所选语言。
 4. **重启** —— 保存后 `restartApp()` 以全新任务栈启动 `MainActivity`，让已经加载的界面读取新文案。
@@ -97,7 +98,7 @@ graph TB
 
 ## 语言资源目录
 
-Android 根据设备语言和地区选择 `values-*` 目录。下表中的后缀是标准限定符；**本示例只提供 `values`、`values-en`、`values-zh-rTW`、`values-ja`、`values-ko`**，其余条目是添加更多语言时的参考列表。
+Android 根据设备语言和地区选择 `values-*` 目录。下表中的后缀是标准限定符；**表中列出的每个目录都已包含在工程中**，选择器会列出全部 58 项。`values`、`values-en`、`values-ja`、`values-ko` 作为基础回退目录保留。
 
 | 语言 / 地区 | 资源目录 |
 | --- | --- |
@@ -204,14 +205,16 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 应用有两个入口页面：
 
 ```text
-MainActivity  →  按钮「多语言」  →  MultiLanguage 选择页  →  保存
+MainActivity  →  点击地球图标  →  MultiLanguage 选择页  →  保存
 ```
 
 在自己的代码中应用语言，调用示例使用的同一个工具类：
 
 ```kotlin
-// index：0 = 简体中文，1 = 繁体中文，2 = 英文，3 = 日文，4 = 韩文
-LocaleUtil.changeAppLanguage(context, 2)
+// index 是条目在 LocaleUtil.languages 中的位置（与目录表顺序一致）。
+// 建议按 tag 查找，而不是硬编码索引：
+val index = LocaleUtil.indexOfTag("en-US")
+LocaleUtil.changeAppLanguage(context, index)
 ```
 
 之后需要读取并应用已保存的选择时，调用不带索引的重载。它会应用已保存的语言；若从未保存过，则跟随系统语言：
@@ -224,8 +227,8 @@ LocaleUtil.changeAppLanguage(context)
 
 ## 使用方法
 
-1. 启动应用。主界面显示「多语言」按钮和一条本地化问候语（`hello_world`）。
-2. 点击按钮进入语言选择页，可选简体中文、繁体中文、英文、日文、韩文；当前选中项从 `SharedPreferences` 恢复。
+1. 启动应用。标题栏右侧显示地球图标，界面显示一条本地化问候语（`hello_world`）。
+2. 点击地球进入可搜索的选择页，列表包含全部 58 种语言/地区变体；在搜索框输入关键词即可过滤，当前选中项从 `SharedPreferences` 恢复。
 3. 选择语言后点击「保存」。
 4. 应用弹出成功提示并重启入口 Activity，所有可见文案改为从对应资源目录读取。
 5. 杀掉进程后重新打开，`MyApplication.onCreate()` 会再次应用已保存的语言。
@@ -238,9 +241,11 @@ LocaleUtil.changeAppLanguage(context)
 
 | 方法 | 说明 |
 | --- | --- |
+| `val languages: List<AppLanguage>` | 按目录表顺序排列的 58 个条目；保存的索引就是该列表中的位置。 |
+| `indexOfTag(tag: String): Int` | 返回 `en-US` 等 tag 对应的索引，未知时返回 `-1`。 |
 | `changeAppLanguage(context: Context)` | 应用已保存的语言索引；未保存过则跟随系统语言。 |
 | `changeAppLanguage(context: Context, currentLanguage: Int)` | 保存索引、应用语言、弹出成功提示并重启应用。 |
-| `getUserLocale()` | 返回已保存索引对应的 `Locale`。示例中未调用该方法，详见下方说明。 |
+| `getUserLocale()` | 返回已保存索引对应的 `Locale`（未设置时为简体中文）。 |
 | `getCurrentLocale(context: Context)` | 返回当前生效的 `Locale`；API 24+ 使用 `getLocales().get(0)`，更低版本使用 `configuration.locale`。 |
 | `wrapContext(context: Context): Context` | 返回应用了已保存语言的 Context，供各 Activity 的 `attachBaseContext` 调用。 |
 | `updateLocale(context: Context, locale: Locale)` | 当目标语言与当前语言不同时，更新 `Resources` 配置。 |
@@ -248,18 +253,7 @@ LocaleUtil.changeAppLanguage(context)
 | `setLanguage(context: Context, newConfig: Configuration)` | 系统配置变化后重新应用已保存的语言。 |
 | `restartApp(context: Context)` | 以 `CLEAR_TASK` 和 `NEW_TASK` 重启 `MainActivity`。 |
 
-`changeAppLanguage` 使用的语言索引映射：
-
-| 索引 | Locale |
-| --- | --- |
-| `0` | `Locale.SIMPLIFIED_CHINESE` |
-| `1` | `Locale.TRADITIONAL_CHINESE` |
-| `2` | `Locale.ENGLISH` |
-| `3` | `Locale.JAPANESE` |
-| `4` | `Locale.KOREAN` |
-| 未设置（`-1`） | 跟随系统语言 |
-
-> **注意：** `getUserLocale()` 把 `1` 映射为英文、`2` 映射为繁体中文，与 `changeAppLanguage()` 的顺序相反。示例中没有任何地方调用该方法，请以上表的 `changeAppLanguage()` 映射为准。
+`AppLanguage` 包含 `index`、`tag`（例如 `de-AT`）、`locale` 和母语名称 `displayName`。保存的索引是条目在 `languages` 中的位置，顺序与资源目录表一致；`-1` 表示跟随系统语言。建议用 `indexOfTag()` 查找，而不是硬编码位置。
 
 ### `SpUtil`
 
@@ -292,10 +286,12 @@ Multi-Language/
 │       │   │       └── SpUtil.kt        # SharedPreferences 工具类
 │       │   └── res/
 │       │       ├── values/              # 默认字符串（简体中文）
-│       │       ├── values-en/           # 英文字符串
-│       │       ├── values-zh-rTW/       # 繁体中文字符串
-│       │       ├── values-ja/           # 日文字符串
-│       │       ├── values-ko/           # 韩文字符串
+│       │       ├── values-en/           # 英文回退字符串
+│       │       ├── values-ja/           # 日文回退字符串
+│       │       ├── values-ko/           # 韩文回退字符串
+│       │       ├── values-*/            # 58 个语言目录（见上方表格）
+│       │       ├── drawable/ic_globe.xml
+│       │       ├── menu/menu_main.xml   # 标题栏地球入口
 │       │       └── layout/              # 主界面与选择页布局
 │       ├── test/                        # 本地 JUnit 测试
 │       └── androidTest/                 # 仪器化测试
@@ -312,18 +308,17 @@ Multi-Language/
 | Android 4.4+（API 19+） | 支持；`minSdk 19`，以 API 35 编译、目标 API 34。 |
 | Android 7.1–12（API 25–31） | 支持。`Resources.updateConfiguration()` 从 API 25 起已废弃，但仍可正常使用；本示例依赖该方法。 |
 | Android 13+（API 33+） | 可以运行，但示例仍使用已废弃的 `Resources.updateConfiguration()`；在更高版本上建议改用系统提供的按应用语言 API。 |
-| 语言选项 | 内置简体中文、繁体中文、英文、日文、韩文。新增语言需要提供包含全部字符串键的 `values-*` 目录。 |
-| `getUserLocale()` | 索引 `1`/`2` 的映射与 `changeAppLanguage()` 相反；示例中未使用。见 [API 参考](#api-参考)。 |
+| 语言选项 | 已内置目录表中的全部 58 种语言/地区变体，每种都包含完整字符串。 |
 | AndroidX | 工程使用 AndroidX（`appcompat 1.6.1`）；已无 support library 依赖，因此未启用 Jetifier。 |
-| 翻译完整性 | Release 构建会执行 `lintVitalRelease`；任意 `<string>` 缺少翻译都会导致构建失败 —— 每个资源目录都必须定义完整键集。 |
-| 部分国产 ROM 的英文问题 | 某些厂商 ROM 默认使用英式英语（`en-GB`），而应用只定义了 `values-en`。建议使用不区分地区的 `values-en`（本仓库即如此），或同时提供 `values-en-rUS` 和 `values-en-rGB`。 |
+| 翻译完整性 | 每个资源目录都必须定义完整键集；lint 会报告 `MissingTranslation`，Release 构建会在遇到致命资源问题时失败。 |
+| 部分国产 ROM 的英文问题 | 已覆盖：同时提供 `values-en-rUS`、`values-en-rGB` 以及不区分地区的 `values-en`。 |
 
 ## 常见问题
 
 <details>
 <summary><b>为什么我的手机设置英文后没有生效？</b></summary>
 
-部分手机厂商把英式英语（`en-GB`）作为默认英文区域。如果应用只提供 `values-en-rUS`，Android 找不到匹配目录，就会回退到默认字符串。原作者在 Redmi Note 4 上遇到过该问题。使用不区分地区的 `values-en`（本仓库做法），或同时提供 `values-en-rUS` 与 `values-en-rGB`。
+部分手机厂商把英式英语（`en-GB`）作为默认英文区域。如果应用只提供 `values-en-rUS`，Android 找不到匹配目录，就会回退到默认字符串；原作者在 Redmi Note 4 上遇到过该问题。本仓库同时提供 `values-en-rUS`、`values-en-rGB` 和不区分地区的 `values-en`，已覆盖该场景。
 </details>
 
 <details>
@@ -341,7 +336,7 @@ Multi-Language/
 <details>
 <summary><b>如何新增其他语言？</b></summary>
 
-创建 `values-<限定符>` 目录（例如 `values-fr`），复制 `values/strings.xml` 的全部键并翻译，然后在 `activity_multi_language.xml` 中添加选项，在 `MultiLanguage` 中使用下一个索引，并在 `LocaleUtil` 中补上对应分支。所有位置的索引映射必须保持一致。
+在 `LocaleUtil` 的 `LANGUAGE_TAGS` 中加入 tag，创建包含 `values/strings.xml` 全部键的 `values-<限定符>` 目录并翻译。选择器与索引映射会自动更新；请保持 `LANGUAGE_TAGS` 与 README 目录表顺序一致，以维持已保存索引的稳定。
 </details>
 
 <details>
@@ -360,7 +355,7 @@ Multi-Language/
 4. 使用清晰的提交信息（推荐 Conventional Commits）。
 5. 提交 Pull Request，说明改了什么、如何验证。
 
-请保持所有资源目录同步：新增字符串时，在同一个 PR 中同时更新 `values`、`values-en` 和 `values-zh-rTW`。
+请保持所有资源目录同步：新增字符串时，在同一个 PR 中同时更新 `values` 和所有 `values-*` 目录。
 
 ## 作者
 

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Vícejazyčné</string>
+    <string name="multi_language">Vícejazyčné</string>
+    <string name="hello_world">Ahoj světe!</string>
+    <string name="set_success">Nastavení uloženo</string>
+    <string name="select_language">Vyberte jazyk</string>
+    <string name="btn_save">Uložit</string>
+    <string name="select_please">Vyberte prosím jazyk!</string>
+    <string name="search_language">Hledat jazyk</string>
+</resources>
